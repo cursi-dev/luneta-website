@@ -1,0 +1,6 @@
+---
+const { eyebrow, title, intro, updated = '23 de agosto de 2026', updatedLabel = updated.includes('August') ? 'Last updated' : 'Última atualização' } = Astro.props;
+---
+<section class="legal-hero"><div class="container"><p class="eyebrow">{eyebrow}</p><h1 class="serif">{title}</h1><p>{intro}</p><small>{updatedLabel}: {updated}</small></div></section>
+<article class="legal"><slot /></article>
+<style>.eyebrow{color:#7729df!important;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem!important}.legal-hero small{color:#756c7e}</style>
