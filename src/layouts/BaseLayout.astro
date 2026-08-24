@@ -76,6 +76,36 @@ body { background: var(--page); }
 .site-header { background: var(--header); }
 .mobile-menu > div { background: var(--surface); }
 .app-store { min-width: 88px; padding-inline: 14px; white-space: nowrap; }
+.legal-hero { padding: 76px 0 34px; }
+.legal-hero .container { width: min(980px, calc(100% - 40px)); max-width: none; }
+.legal-hero h1 { max-width: 820px; }
+.legal-hero p { margin: 1rem 0 .8rem; }
+.legal {
+    width: min(980px, calc(100% - 40px));
+    margin: 0 auto 84px;
+    padding-top: 30px;
+    display: block;
+}
+.legal::before { display: none; }
+.legal > h2,
+.legal > h3,
+.legal > p,
+.legal > ul,
+.legal > ol,
+.legal > .notice,
+.legal > .support-grid,
+.legal > .support-actions { max-width: 760px; margin-inline: 0; }
+.legal h2 { margin-top: 2.25rem; margin-bottom: .55rem; }
+.legal h2:first-child,
+.legal .notice + h2 { margin-top: 2.35rem; }
+.legal p { margin: .5rem 0; }
+.legal ul,
+.legal ol { padding-left: 1.25rem; }
+.notice { margin-bottom: 0; }
+.support-grid { margin-top: .5rem; }
+.support-card { padding: 1rem 0; }
+.support-card h2 { margin-top: 0; }
+.support-actions { margin-top: 1.5rem; }
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
@@ -95,6 +125,11 @@ body { background: var(--page); }
     .button.primary { color: #15101d; }
     .legal p, .legal li { color: #c5c0ca; }
     .notice { border-color: #3a3347; color: #ded9e4 !important; }
+}
+@media (max-width: 760px) {
+    .legal-hero { padding: 58px 0 26px; }
+    .legal { padding-top: 24px; margin-bottom: 64px; }
+    .legal h2 { margin-top: 1.9rem; }
 }
 </style>
 <style is:global>
