@@ -8,8 +8,9 @@ const t = en ? {
     steps: [['A protected family space', 'The guardian creates the family, adds each child and controls access to child mode.'], ['A guided emotional check-in', 'The child chooses an emotion and may add a note or say what kind of support they want, without pressure.'], ['History that helps conversations', 'Recent patterns become neutral conversation starters and a concise weekly family summary.'], ['A calmer motivation loop', 'Achievements encourage participation without guilt, punishment or pressure after a missed day.']],
     trust: 'Care starts with privacy.', trustIntro: 'Luneta was designed to collect only what the experience needs and to keep guardians in control.',
     points: [['Guardian-managed', 'Only the adult creates and manages the family account.'], ['Protected by family', 'Each family has its own protected access space.'], ['Media stays local', 'Photos and audio remain on the device.'], ['Optional diagnostics', 'Technical analytics is off by default.']],
-    privacyLink: 'Read our privacy policy', founder: 'Made independently, with care.', role: 'Creator of Luneta',
-    founderCopy: 'I created Luneta to turn small emotional check-ins into warmer conversations between children and the people who care for them.',
+    privacyLink: 'Read our privacy policy', founder: 'Made independently, with care.', role: 'Creator of Luneta and children’s book author',
+    founderCopy: 'I created Luneta to turn small emotional check-ins into warmer conversations between children and the people who care for them. I am also the author of Dr. Bicicletinha e a Magia dos Sorrisos.',
+    bookLink: 'Discover the book',
     linkedin: 'Patrick on LinkedIn', follow: 'Follow the journey', close: 'A little more listening can change a whole day.',
     contact: 'Talk to us', support: 'Support center', planTitle: 'Built in the open, one careful step at a time.', planIntro: 'The public plan follows the Family Core Experience project in Linear. Phase 1 focuses on a safe parent-and-child loop.', planLink: 'Open project in Linear', planStatus: 'Planned', planItems: [['01', 'Focus and safety', 'Clear family-first scope, understandable privacy and protected parent/child boundaries.'], ['02', 'First value', 'A guided path from creating a family to completing the first safe check-in.'], ['03', 'Daily support loop', 'Support intentions, thoughtful history and simpler navigation around Today, History and Family.'], ['04', 'Insight and validation', 'A weekly summary, emotionally safe achievements and validation of the complete family journey.']]
 } : {
@@ -20,8 +21,9 @@ const t = en ? {
     steps: [['Um espaço familiar protegido', 'O responsável cria a família, adiciona cada criança e controla o acesso ao modo infantil.'], ['Um check-in emocional guiado', 'A criança escolhe uma emoção e pode adicionar uma nota ou dizer que tipo de apoio deseja, sem pressão.'], ['Um histórico que ajuda a conversar', 'Padrões recentes viram sugestões neutras de conversa e um resumo semanal objetivo para a família.'], ['Uma motivação mais gentil', 'Conquistas incentivam a participação sem culpa, punição ou pressão quando um dia passa em branco.']],
     trust: 'Cuidado também é privacidade.', trustIntro: 'O Luneta foi desenhado para coletar apenas o necessário e manter o responsável no controle.',
     points: [['Administrado pelo responsável', 'Somente o adulto cria e gerencia a conta familiar.'], ['Protegido por família', 'Cada família possui seu próprio espaço de acesso.'], ['Mídia permanece local', 'Fotos e áudios ficam no dispositivo.'], ['Diagnósticos opcionais', 'Analytics técnico vem desativado por padrão.']],
-    privacyLink: 'Leia nossa política de privacidade', founder: 'Feito de forma independente, com cuidado.', role: 'Criador do Luneta',
-    founderCopy: 'Criei o Luneta para transformar pequenos check-ins emocionais em conversas mais próximas entre crianças e quem cuida delas.',
+    privacyLink: 'Leia nossa política de privacidade', founder: 'Feito de forma independente, com cuidado.', role: 'Criador do Luneta e autor infantil',
+    founderCopy: 'Criei o Luneta para transformar pequenos check-ins emocionais em conversas mais próximas entre crianças e quem cuida delas. Também sou autor do livro Dr. Bicicletinha e a Magia dos Sorrisos.',
+    bookLink: 'Conheça o livro',
     linkedin: 'Patrick no LinkedIn', follow: 'Acompanhe a jornada', close: 'Um pouco mais de escuta pode mudar o dia inteiro.',
     contact: 'Fale com a gente', support: 'Central de suporte', planTitle: 'Construído em público, com cuidado em cada etapa.', planIntro: 'O plano público acompanha o projeto Family Core Experience no Linear. A Fase 1 prioriza uma rotina segura entre responsável e criança.', planLink: 'Abrir projeto no Linear', planStatus: 'Planejado', planItems: [['01', 'Foco e segurança', 'Escopo familiar claro, privacidade compreensível e limites protegidos entre responsável e criança.'], ['02', 'Primeiro valor', 'Um caminho guiado desde a criação da família até o primeiro check-in seguro.'], ['03', 'Rotina diária de apoio', 'Intenções de apoio, histórico cuidadoso e navegação simples entre Hoje, Histórico e Família.'], ['04', 'Aprendizado e validação', 'Resumo semanal, conquistas emocionalmente seguras e validação da jornada familiar completa.']]
 };
@@ -39,7 +41,7 @@ const t = en ? {
 
 <section class="privacy-section"><div class="container privacy-grid"><div class="section-head"><p class="eyebrow">{en ? 'Privacy by design' : 'Privacidade desde o início'}</p><h2>{t.trust}</h2><p>{t.trustIntro}</p><a class="text-link" href={en ? '/en/privacy' : '/privacy'}>{t.privacyLink} <span>→</span></a></div><div class="privacy-list">{t.points.map((point) => <article><span></span><div><h3>{point[0]}</h3><p>{point[1]}</p></div></article>)}</div></div></section>
 
-<section id="sobre" class="founder"><div class="container founder-grid"><img src="/assets/patrick-fonseca.jpg" alt={en ? 'Patrick Fonseca, creator of Luneta' : 'Patrick Fonseca, criador do Luneta'} /><div><p class="eyebrow">{en ? 'Behind the app' : 'Por trás do app'}</p><h2>{t.founder}</h2><p class="bio">{t.founderCopy}</p><p class="person"><strong>Patrick Fonseca</strong><span>{t.role}</span></p><a class="text-link" href="https://www.linkedin.com/in/patrickfcf/" target="_blank" rel="noreferrer">{t.linkedin} <span>↗</span></a></div></div></section>
+<section id="sobre" class="founder"><div class="container founder-grid"><img src="/assets/patrick-fonseca.jpg" alt={en ? 'Patrick Fonseca, creator of Luneta and children’s book author' : 'Patrick Fonseca, criador do Luneta e autor infantil'} /><div><p class="eyebrow">{en ? 'Behind the app' : 'Por trás do app'}</p><h2>{t.founder}</h2><p class="bio">{t.founderCopy}</p><p class="person"><strong>Patrick Fonseca</strong><span>{t.role}</span></p><div class="founder-links"><a class="text-link" href="https://www.amazon.com.br/dr-bicicletinha-magia-dos-sorrisos/dp/6552287275" target="_blank" rel="noreferrer">{t.bookLink} <span>↗</span></a><a class="text-link" href="https://www.linkedin.com/in/patrickfcf/" target="_blank" rel="noreferrer">{t.linkedin} <span>↗</span></a></div></div></div></section>
 
 <section class="follow"><div class="container"><p>{t.follow}</p><div><a href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">Instagram <span>@helloluneta</span></a><a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X <span>@lunetaapp</span></a></div></div></section>
 
@@ -50,6 +52,7 @@ const t = en ? {
 </style>
 <style>
 .text-link { color: var(--muted); }
+.founder-links { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
 .hero-art { height: 580px; }
 .galaxy { opacity: .6; filter: saturate(.72); }
 .telescope { display: none; }
