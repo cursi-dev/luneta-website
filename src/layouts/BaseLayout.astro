@@ -27,21 +27,21 @@ const home = isEnglish ? '/en/' : '/';
         </a>
         <nav aria-label={isEnglish ? 'Main navigation' : 'Navegação principal'}>
             <a href={`${home}#como-funciona`}>{isEnglish ? 'How it works' : 'Como funciona'}</a>
-            <a href={`${home}#project-plan`}>Project plan</a>
             <a href={isEnglish ? '/en/privacy' : '/privacy'}>{isEnglish ? 'Privacy' : 'Privacidade'}</a>
-            <a href={`${home}#sobre`}>{isEnglish ? 'About' : 'Sobre'}</a>
-            <a href={isEnglish ? '/en/support' : '/support'}>{isEnglish ? 'Support' : 'Suporte'}</a>
+            <a href={isEnglish ? '/en/terms' : '/terms'}>{isEnglish ? 'Terms' : 'Termos'}</a>
+            <a href={isEnglish ? '/en/support' : '/support'}>Support</a>
+            <a href={`${home}#project-plan`}>Project Plan</a>
         </nav>
         <div class="header-actions">
-            <a class="language" href={alternate} aria-label={isEnglish ? 'Ver em português' : 'View in English'}>{isEnglish ? 'PT' : 'EN'}</a>
+            <a class="language app-store" href={home} aria-label={isEnglish ? 'Luneta on the App Store — coming soon' : 'Luneta na App Store — em breve'}>App Store</a>
             <details class="mobile-menu">
                 <summary aria-label={isEnglish ? 'Open menu' : 'Abrir menu'}><span></span><span></span></summary>
                 <div>
                     <a href={`${home}#como-funciona`}>{isEnglish ? 'How it works' : 'Como funciona'}</a>
-                    <a href={`${home}#project-plan`}>Project plan</a>
                     <a href={isEnglish ? '/en/privacy' : '/privacy'}>{isEnglish ? 'Privacy' : 'Privacidade'}</a>
-                    <a href={`${home}#sobre`}>{isEnglish ? 'About' : 'Sobre'}</a>
-                    <a href={isEnglish ? '/en/support' : '/support'}>{isEnglish ? 'Support' : 'Suporte'}</a>
+                    <a href={isEnglish ? '/en/terms' : '/terms'}>{isEnglish ? 'Terms' : 'Termos'}</a>
+                    <a href={isEnglish ? '/en/support' : '/support'}>Support</a>
+                    <a href={`${home}#project-plan`}>Project Plan</a>
                 </div>
             </details>
         </div>
@@ -75,6 +75,7 @@ const home = isEnglish ? '/en/' : '/';
 body { background: var(--page); }
 .site-header { background: var(--header); }
 .mobile-menu > div { background: var(--surface); }
+.app-store { min-width: 88px; padding-inline: 14px; white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
