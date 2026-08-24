@@ -31,7 +31,7 @@ const t = en ? {
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-copy"><p class="eyebrow">{t.eyebrow}</p><h1>{t.h}</h1><p class="lead">{t.p}</p><div class="actions"><a class="button primary" href="#como-funciona">{t.cta}</a><a class="text-link" href={en ? '/en/privacy' : '/privacy'}>{t.privacy} <span>→</span></a></div></div>
-        <div class="hero-art" aria-label={en ? 'Preview of Luneta on iPhone' : 'Prévia do Luneta no iPhone'}><div class="orbit"></div><img class="galaxy" src="/assets/galaxy-header.png" alt="" /><div class="iphone"><div class="phone-top"><span></span></div><div class="phone-screen"><div class="screen-brand"><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></div><div class="screen-copy"><small>{en ? 'How are you feeling?' : 'Como você está?'}</small><strong>{en ? 'Choose what feels closest.' : 'Escolha o que mais se aproxima.'}</strong></div><div class="emotions"><span>☺</span><span>☁</span><span>✦</span></div><div class="screen-action">{en ? 'Continue' : 'Continuar'}</div></div></div></div>
+        <div class="hero-art" aria-label={en ? 'Preview of Luneta on iPhone' : 'Prévia do Luneta no iPhone'}><div class="orbit"></div><img class="galaxy" src="/assets/galaxy-header.png" alt="" /><div class="iphone"><div class="phone-top"><span></span></div><div class="phone-screen"><img class="app-screenshot" src="/assets/luneta-app-preview.jpg" alt={en ? 'Luneta app showing emotional insights' : 'App Luneta mostrando insights emocionais'} /></div></div></div>
     </div>
 </section>
 
@@ -70,16 +70,8 @@ const t = en ? {
 }
 .phone-top { position: absolute; z-index: 3; top: 17px; left: 50%; width: 76px; height: 23px; transform: translateX(-50%); background: #121014; border-radius: 20px; }
 .phone-top span { position: absolute; right: 12px; top: 8px; width: 6px; height: 6px; background: #29252e; border-radius: 50%; }
-.phone-screen { height: 100%; padding: 62px 20px 24px; display: flex; flex-direction: column; background: linear-gradient(165deg,#f7f1ff,#efe4ff 52%,#ded0ff); color: #231a30; border-radius: 41px; overflow: hidden; }
-.screen-brand { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 750; }
-.screen-brand img { width: 27px; height: 27px; border-radius: 8px; }
-.screen-copy { margin-top: 62px; }
-.screen-copy small { display: block; color: #6c6179; font-size: .68rem; }
-.screen-copy strong { display: block; margin-top: 8px; font-size: 1.48rem; line-height: 1.05; letter-spacing: -.045em; }
-.emotions { display: flex; gap: 8px; margin-top: 28px; }
-.emotions span { width: 48px; height: 48px; display: grid; place-items: center; background: #ffffffb8; border: 1px solid #fff; border-radius: 17px; font-size: 1.2rem; box-shadow: 0 8px 20px #563a7b12; }
-.emotions span:first-child { background: #8b5cf6; color: white; }
-.screen-action { margin-top: auto; padding: 11px; text-align: center; background: #7550e7; color: white; border-radius: 13px; font-size: .72rem; font-weight: 700; }
+.phone-screen { height: 100%; background: #8f42ff; border-radius: 41px; overflow: hidden; }
+.app-screenshot { width: 100%; height: 100%; display: block; object-fit: cover; }
 .project-plan { padding: 108px 0; background: var(--ink); color: var(--page, #fbfbfd); }
 .plan-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 4rem; }
 .project-plan .section-head { max-width: 720px; }
@@ -97,8 +89,7 @@ const t = en ? {
     .hero-art { height: 520px; }
     .hero-art .galaxy, .hero-art .orbit { width: 350px; height: 350px; }
     .iphone { width: 220px; height: 452px; border-radius: 45px; }
-    .phone-screen { padding-top: 55px; border-radius: 36px; }
-    .screen-copy { margin-top: 45px; }
+    .phone-screen { border-radius: 36px; }
     .plan-head { display: block; }
     .plan-button { margin-top: 30px; }
     .plan-list article { grid-template-columns: 42px 1fr; }
@@ -108,10 +99,6 @@ const t = en ? {
     .hero-art { height: 465px; }
     .hero-art .galaxy, .hero-art .orbit { width: 300px; height: 300px; }
     .iphone { width: 202px; height: 415px; }
-    .phone-screen { padding: 51px 16px 20px; }
-    .screen-copy { margin-top: 37px; }
-    .screen-copy strong { font-size: 1.25rem; }
-    .emotions span { width: 42px; height: 42px; }
     .plan-list article { grid-template-columns: 32px 1fr; gap: 14px; }
     .project-plan { padding: 80px 0; }
 }
