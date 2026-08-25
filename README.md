@@ -20,12 +20,11 @@ O conteúdo pronto para hospedagem será criado em `dist/`. Publique **os arquiv
 
 ## Rotas importantes
 
-- `/privacy` — Política de Privacidade
-- `/privacy-choices` — escolhas e solicitações de privacidade
-- `/terms` — Termos de Uso
-- `/support` — suporte
-- `/age-suitability` — adequação etária
-- `/en/…` — versões em inglês
+- `/` e rotas sem prefixo — versões em inglês (idioma padrão)
+- `/pt/…` — versões em português do Brasil
+- `/es/…` — versões em espanhol
+- `/en/…` — aliases mantidos para compatibilidade
+- `privacy`, `privacy-choices`, `terms`, `support` e `age-suitability` existem nos três idiomas
 
 ## Antes de publicar
 

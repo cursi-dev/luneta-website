@@ -1,7 +1,15 @@
 ---
-const { title, description, lang = 'pt-BR', alternate = '/en/' } = Astro.props;
-const isEnglish = lang === 'en';
-const home = isEnglish ? '/en/' : '/';
+const { title, description, lang = 'en', pagePath = '' } = Astro.props;
+const locale = lang.startsWith('pt') ? 'pt' : lang.startsWith('es') ? 'es' : 'en';
+const prefixes = { en: '', pt: '/pt', es: '/es' };
+const home = `${prefixes[locale]}/`;
+const localizedPath = (targetLocale, path = pagePath) => `${prefixes[targetLocale]}${path ? `/${path}` : '/'}`;
+const copy = {
+    en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', store: 'Luneta on the App Store — coming soon', menu: 'Open menu', tagline: 'A gentle space for family emotions.', language: 'Language' },
+    pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', store: 'Luneta na App Store — em breve', menu: 'Abrir menu', tagline: 'Um espaço gentil para emoções em família.', language: 'Idioma' },
+    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en la App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' }
+}[locale];
+const canonical = new URL(localizedPath(locale), Astro.site);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -14,34 +22,39 @@ const home = isEnglish ? '/en/' : '/';
     <link rel="icon" type="image/png" href="/assets/app-icon.png" />
     <link rel="shortcut icon" type="image/png" href="/assets/app-icon.png" />
     <link rel="apple-touch-icon" href="/assets/app-icon.png" />
-    <link rel="canonical" href={Astro.url} />
-    <link rel="alternate" hreflang={isEnglish ? 'pt-BR' : 'en'} href={new URL(alternate, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(localizedPath('en'), Astro.site)} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL(localizedPath('pt'), Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(localizedPath('es'), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localizedPath('en'), Astro.site)} />
     <title>{title}</title>
 </head>
 <body>
-    <a class="skip" href="#conteudo">{isEnglish ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+    <a class="skip" href="#conteudo">{copy.skip}</a>
     <header class="site-header">
-        <a class="brand" href={home} aria-label={isEnglish ? 'Luneta home' : 'Início do Luneta'}>
+        <a class="brand" href={home} aria-label={copy.home}>
             <img src="/assets/app-icon.png" alt="" />
             <span>Luneta</span>
         </a>
-        <nav aria-label={isEnglish ? 'Main navigation' : 'Navegação principal'}>
-            <a href={`${home}#como-funciona`}>{isEnglish ? 'How it works' : 'Como funciona'}</a>
-            <a href={isEnglish ? '/en/privacy' : '/privacy'}>{isEnglish ? 'Privacy' : 'Privacidade'}</a>
-            <a href={isEnglish ? '/en/terms' : '/terms'}>{isEnglish ? 'Terms' : 'Termos'}</a>
-            <a href={isEnglish ? '/en/support' : '/support'}>Support</a>
-            <a href={`${home}#project-plan`}>Project Plan</a>
+        <nav aria-label={copy.nav}>
+            <a href={`${home}#how-it-works`}>{copy.how}</a>
+            <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+            <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
+            <a href={localizedPath(locale, 'support')}>{copy.support}</a>
         </nav>
         <div class="header-actions">
-            <a class="language app-store" href={home} aria-label={isEnglish ? 'Luneta on the App Store — coming soon' : 'Luneta na App Store — em breve'}>App Store</a>
+            <details class="language-picker">
+                <summary aria-label={copy.language}>{locale.toUpperCase()}</summary>
+                <div><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('pt')} lang="pt-BR">Português</a><a href={localizedPath('es')} lang="es">Español</a></div>
+            </details>
+            <a class="language app-store" href={home} aria-label={copy.store}>App Store</a>
             <details class="mobile-menu">
-                <summary aria-label={isEnglish ? 'Open menu' : 'Abrir menu'}><span></span><span></span></summary>
+                <summary aria-label={copy.menu}><span></span><span></span></summary>
                 <div>
-                    <a href={`${home}#como-funciona`}>{isEnglish ? 'How it works' : 'Como funciona'}</a>
-                    <a href={isEnglish ? '/en/privacy' : '/privacy'}>{isEnglish ? 'Privacy' : 'Privacidade'}</a>
-                    <a href={isEnglish ? '/en/terms' : '/terms'}>{isEnglish ? 'Terms' : 'Termos'}</a>
-                    <a href={isEnglish ? '/en/support' : '/support'}>Support</a>
-                    <a href={`${home}#project-plan`}>Project Plan</a>
+                    <a href={`${home}#how-it-works`}>{copy.how}</a>
+                    <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+                    <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
+                    <a href={localizedPath(locale, 'support')}>{copy.support}</a>
                 </div>
             </details>
         </div>
@@ -49,16 +62,16 @@ const home = isEnglish ? '/en/' : '/';
     <main id="conteudo"><slot /></main>
     <footer>
         <div class="footer-top">
-            <div><a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a><p>{isEnglish ? 'A gentle space for family emotions.' : 'Um espaço gentil para emoções em família.'}</p></div>
+            <div><a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a><p>{copy.tagline}</p></div>
             <div class="footer-links">
-                <a href={isEnglish ? '/en/privacy' : '/privacy'}>{isEnglish ? 'Privacy' : 'Privacidade'}</a>
-                <a href={isEnglish ? '/en/terms' : '/terms'}>{isEnglish ? 'Terms' : 'Termos'}</a>
-                <a href={isEnglish ? '/en/support' : '/support'}>{isEnglish ? 'Support' : 'Suporte'}</a>
+                <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+                <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
+                <a href={localizedPath(locale, 'support')}>{copy.support}</a>
                 <a href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">Instagram</a>
                 <a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X</a>
             </div>
         </div>
-        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><a href={alternate}>{isEnglish ? 'Português' : 'English'}</a></div>
+        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><span class="footer-languages"><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('pt')} lang="pt-BR">Português</a><a href={localizedPath('es')} lang="es">Español</a></span></div>
     </footer>
 </body>
 </html>
@@ -76,6 +89,13 @@ body { background: var(--page); }
 .site-header { background: var(--header); }
 .mobile-menu > div { background: var(--surface); }
 .app-store { min-width: 88px; padding-inline: 14px; white-space: nowrap; }
+.language-picker { position: relative; }
+.language-picker summary { display: grid; place-items: center; min-width: 42px; height: 38px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .76rem; font-weight: 700; list-style: none; cursor: pointer; }
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker > div { position: absolute; right: 0; top: 46px; width: 142px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #1b10201c; }
+.language-picker a { display: block; padding: 8px 10px; border-radius: 8px; font-size: .84rem; }
+.language-picker a:hover { background: var(--soft); color: var(--violet); }
+.footer-languages { display: flex; gap: 1rem; }
 .legal-hero { padding: 76px 0 34px; }
 .legal-hero .container { width: min(980px, calc(100% - 40px)); max-width: none; }
 .legal-hero h1 { max-width: 820px; }
@@ -134,6 +154,7 @@ footer { padding-top: 44px; padding-bottom: 24px; }
     .legal h2 { margin-top: 1.9rem; }
     footer { padding-top: 36px; }
     .footer-bottom { margin-top: 26px; }
+    .app-store { display: none; }
 }
 </style>
 <style is:global>
