@@ -1,13 +1,18 @@
 ---
 const { title, description, lang = 'en', pagePath = '' } = Astro.props;
-const locale = lang.startsWith('pt') ? 'pt' : lang.startsWith('es') ? 'es' : 'en';
-const prefixes = { en: '', pt: '/pt', es: '/es' };
+const locale = lang === 'pt-PT' ? 'pt-pt' : lang === 'es-MX' ? 'es-mx' : lang.startsWith('pt') ? 'pt' : lang.startsWith('es') ? 'es' : lang.startsWith('fr') ? 'fr' : lang.startsWith('de') ? 'de' : lang.startsWith('it') ? 'it' : 'en';
+const prefixes = { en: '', pt: '/pt', 'pt-pt': '/pt-pt', es: '/es', 'es-mx': '/es-mx', fr: '/fr', de: '/de', it: '/it' };
 const home = `${prefixes[locale]}/`;
 const localizedPath = (targetLocale, path = pagePath) => `${prefixes[targetLocale]}${path ? `/${path}` : '/'}`;
 const copy = {
     en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', store: 'Luneta on the App Store — coming soon', menu: 'Open menu', tagline: 'A gentle space for family emotions.', language: 'Language' },
     pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', store: 'Luneta na App Store — em breve', menu: 'Abrir menu', tagline: 'Um espaço gentil para emoções em família.', language: 'Idioma' },
-    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en la App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' }
+    'pt-pt': { skip: 'Saltar para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Apoio', store: 'Luneta na App Store — brevemente', menu: 'Abrir menu', tagline: 'Um espaço acolhedor para as emoções em família.', language: 'Idioma' },
+    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en la App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' },
+    'es-mx': { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' },
+    fr: { skip: 'Aller au contenu', home: 'Accueil de Luneta', nav: 'Navigation principale', how: 'Comment ça marche', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance', store: 'Luneta sur l’App Store — bientôt disponible', menu: 'Ouvrir le menu', tagline: 'Un espace bienveillant pour les émotions en famille.', language: 'Langue' },
+    de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', store: 'Luneta im App Store — bald verfügbar', menu: 'Menü öffnen', tagline: 'Ein behutsamer Raum für Gefühle in der Familie.', language: 'Sprache' },
+    it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', store: 'Luneta su App Store — prossimamente', menu: 'Apri menu', tagline: 'Uno spazio gentile per le emozioni in famiglia.', language: 'Lingua' }
 }[locale];
 const canonical = new URL(localizedPath(locale), Astro.site);
 ---
@@ -25,7 +30,12 @@ const canonical = new URL(localizedPath(locale), Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(localizedPath('en'), Astro.site)} />
     <link rel="alternate" hreflang="pt-BR" href={new URL(localizedPath('pt'), Astro.site)} />
-    <link rel="alternate" hreflang="es" href={new URL(localizedPath('es'), Astro.site)} />
+    <link rel="alternate" hreflang="pt-PT" href={new URL(localizedPath('pt-pt'), Astro.site)} />
+    <link rel="alternate" hreflang="es-ES" href={new URL(localizedPath('es'), Astro.site)} />
+    <link rel="alternate" hreflang="es-MX" href={new URL(localizedPath('es-mx'), Astro.site)} />
+    <link rel="alternate" hreflang="fr" href={new URL(localizedPath('fr'), Astro.site)} />
+    <link rel="alternate" hreflang="de" href={new URL(localizedPath('de'), Astro.site)} />
+    <link rel="alternate" hreflang="it" href={new URL(localizedPath('it'), Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(localizedPath('en'), Astro.site)} />
     <title>{title}</title>
 </head>
@@ -44,8 +54,8 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         </nav>
         <div class="header-actions">
             <details class="language-picker">
-                <summary aria-label={copy.language}>{locale.toUpperCase()}</summary>
-                <div><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('pt')} lang="pt-BR">Português</a><a href={localizedPath('es')} lang="es">Español</a></div>
+                <summary aria-label={copy.language}>{locale === 'pt-pt' ? 'PT' : locale === 'es-mx' ? 'MX' : locale.toUpperCase()}</summary>
+                <div><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('fr')} lang="fr">Français</a><a href={localizedPath('de')} lang="de">Deutsch</a><a href={localizedPath('it')} lang="it">Italiano</a><a href={localizedPath('pt')} lang="pt-BR">Português (Brasil)</a><a href={localizedPath('pt-pt')} lang="pt-PT">Português (Portugal)</a><a href={localizedPath('es-mx')} lang="es-MX">Español (México)</a><a href={localizedPath('es')} lang="es-ES">Español (España)</a></div>
             </details>
             <a class="language app-store" href={home} aria-label={copy.store}>App Store</a>
             <details class="mobile-menu">
@@ -71,7 +81,7 @@ const canonical = new URL(localizedPath(locale), Astro.site);
                 <a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X</a>
             </div>
         </div>
-        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><span class="footer-languages"><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('pt')} lang="pt-BR">Português</a><a href={localizedPath('es')} lang="es">Español</a></span></div>
+        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><a href={localizedPath(locale)}>{copy.language}: {locale === 'pt-pt' ? 'Português (Portugal)' : locale === 'es-mx' ? 'Español (México)' : locale.toUpperCase()}</a></div>
     </footer>
 </body>
 </html>
@@ -92,7 +102,7 @@ body { background: var(--page); }
 .language-picker { position: relative; }
 .language-picker summary { display: grid; place-items: center; min-width: 42px; height: 38px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .76rem; font-weight: 700; list-style: none; cursor: pointer; }
 .language-picker summary::-webkit-details-marker { display: none; }
-.language-picker > div { position: absolute; right: 0; top: 46px; width: 142px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #1b10201c; }
+.language-picker > div { position: absolute; right: 0; top: 46px; width: 190px; max-height: min(70vh, 360px); overflow-y: auto; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #1b10201c; }
 .language-picker a { display: block; padding: 8px 10px; border-radius: 8px; font-size: .84rem; }
 .language-picker a:hover { background: var(--soft); color: var(--violet); }
 .footer-languages { display: flex; gap: 1rem; }
