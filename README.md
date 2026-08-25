@@ -20,12 +20,16 @@ O conteúdo pronto para hospedagem será criado em `dist/`. Publique **os arquiv
 
 ## Rotas importantes
 
-- `/privacy` — Política de Privacidade
-- `/privacy-choices` — escolhas e solicitações de privacidade
-- `/terms` — Termos de Uso
-- `/support` — suporte
-- `/age-suitability` — adequação etária
-- `/en/…` — versões em inglês
+- `/` e rotas sem prefixo — versões em inglês (idioma padrão)
+- `/pt/…` — versões em português do Brasil
+- `/pt-pt/…` — versões em português de Portugal
+- `/es/…` — versões em espanhol da Espanha
+- `/es-mx/…` — versões em espanhol do México
+- `/fr/…` — versões em francês
+- `/de/…` — versões em alemão
+- `/it/…` — versões em italiano
+- `/en/…` — aliases mantidos para compatibilidade
+- `privacy`, `privacy-choices`, `terms`, `support` e `age-suitability` existem em todos os idiomas suportados
 
 ## Antes de publicar
 
