@@ -14,6 +14,16 @@ const copy = {
     de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', store: 'Luneta im App Store — bald verfügbar', menu: 'Menü öffnen', tagline: 'Ein behutsamer Raum für Gefühle in der Familie.', language: 'Sprache' },
     it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', store: 'Luneta su App Store — prossimamente', menu: 'Apri menu', tagline: 'Uno spazio gentile per le emozioni in famiglia.', language: 'Lingua' }
 }[locale];
+const guidance = {
+    en: { age: 'Age guide', accessibility: 'Accessibility' },
+    pt: { age: 'Faixa etária', accessibility: 'Acessibilidade' },
+    'pt-pt': { age: 'Adequação etária', accessibility: 'Acessibilidade' },
+    es: { age: 'Edad', accessibility: 'Accesibilidad' },
+    'es-mx': { age: 'Edad', accessibility: 'Accesibilidad' },
+    fr: { age: 'Âge', accessibility: 'Accessibilité' },
+    de: { age: 'Alter', accessibility: 'Barrierefreiheit' },
+    it: { age: 'Età', accessibility: 'Accessibilità' }
+}[locale];
 const canonical = new URL(localizedPath(locale), Astro.site);
 ---
 <!doctype html>
@@ -48,6 +58,8 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         </a>
         <nav aria-label={copy.nav}>
             <a href={`${home}#how-it-works`}>{copy.how}</a>
+            <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
+            <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
             <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
             <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
             <a href={localizedPath(locale, 'support')}>{copy.support}</a>
@@ -62,6 +74,8 @@ const canonical = new URL(localizedPath(locale), Astro.site);
                 <summary aria-label={copy.menu}><span></span><span></span></summary>
                 <div>
                     <a href={`${home}#how-it-works`}>{copy.how}</a>
+                    <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
+                    <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
                     <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
                     <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
                     <a href={localizedPath(locale, 'support')}>{copy.support}</a>
@@ -74,6 +88,8 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         <div class="footer-top">
             <div><a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a><p>{copy.tagline}</p></div>
             <div class="footer-links">
+                <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
+                <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
                 <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
                 <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
                 <a href={localizedPath(locale, 'support')}>{copy.support}</a>
@@ -96,6 +112,7 @@ const canonical = new URL(localizedPath(locale), Astro.site);
     --header: #ffffffed;
 }
 body { background: var(--page); }
+.site-header { width: min(1120px, calc(100% - 32px)); }
 .site-header { background: var(--header); }
 .mobile-menu > div { background: var(--surface); }
 .app-store { min-width: 88px; padding-inline: 14px; white-space: nowrap; }
