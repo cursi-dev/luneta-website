@@ -1,0 +1,81 @@
+---
+const { locale = 'en' } = Astro.props;
+const copy = {
+    en: { title: 'Send a message', name: 'Name', email: 'Email', subject: 'Subject', message: 'Message', send: 'Send message', sending: 'Sending…', success: 'Your message was sent. We will reply by email.', error: 'We could not send your message. Please try again.', verification: 'Please complete the security check.', privacy: 'Do not include passwords, documents or unnecessary sensitive information.' },
+    pt: { title: 'Envie uma mensagem', name: 'Nome', email: 'E-mail', subject: 'Assunto', message: 'Mensagem', send: 'Enviar mensagem', sending: 'Enviando…', success: 'Sua mensagem foi enviada. Responderemos por e-mail.', error: 'Não foi possível enviar sua mensagem. Tente novamente.', verification: 'Conclua a verificação de segurança.', privacy: 'Não inclua senhas, documentos ou informações sensíveis desnecessárias.' },
+    'pt-pt': { title: 'Envie uma mensagem', name: 'Nome', email: 'E-mail', subject: 'Assunto', message: 'Mensagem', send: 'Enviar mensagem', sending: 'A enviar…', success: 'A sua mensagem foi enviada. Responderemos por e-mail.', error: 'Não foi possível enviar a sua mensagem. Tente novamente.', verification: 'Conclua a verificação de segurança.', privacy: 'Não inclua palavras-passe, documentos ou informação sensível desnecessária.' },
+    es: { title: 'Envía un mensaje', name: 'Nombre', email: 'Correo electrónico', subject: 'Asunto', message: 'Mensaje', send: 'Enviar mensaje', sending: 'Enviando…', success: 'Tu mensaje fue enviado. Responderemos por correo electrónico.', error: 'No pudimos enviar tu mensaje. Inténtalo de nuevo.', verification: 'Completa la verificación de seguridad.', privacy: 'No incluyas contraseñas, documentos ni información sensible innecesaria.' },
+    'es-mx': { title: 'Envía un mensaje', name: 'Nombre', email: 'Correo electrónico', subject: 'Asunto', message: 'Mensaje', send: 'Enviar mensaje', sending: 'Enviando…', success: 'Tu mensaje fue enviado. Responderemos por correo electrónico.', error: 'No pudimos enviar tu mensaje. Inténtalo de nuevo.', verification: 'Completa la verificación de seguridad.', privacy: 'No incluyas contraseñas, documentos ni información sensible innecesaria.' },
+    fr: { title: 'Envoyer un message', name: 'Nom', email: 'E-mail', subject: 'Objet', message: 'Message', send: 'Envoyer', sending: 'Envoi…', success: 'Votre message a été envoyé. Nous vous répondrons par e-mail.', error: 'Votre message n’a pas pu être envoyé. Réessayez.', verification: 'Effectuez la vérification de sécurité.', privacy: 'N’incluez pas de mots de passe, documents ou informations sensibles inutiles.' },
+    de: { title: 'Nachricht senden', name: 'Name', email: 'E-Mail', subject: 'Betreff', message: 'Nachricht', send: 'Nachricht senden', sending: 'Wird gesendet…', success: 'Ihre Nachricht wurde gesendet. Wir antworten per E-Mail.', error: 'Ihre Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut.', verification: 'Schließen Sie die Sicherheitsprüfung ab.', privacy: 'Geben Sie keine Passwörter, Dokumente oder unnötigen sensiblen Informationen an.' },
+    it: { title: 'Invia un messaggio', name: 'Nome', email: 'E-mail', subject: 'Oggetto', message: 'Messaggio', send: 'Invia messaggio', sending: 'Invio…', success: 'Il messaggio è stato inviato. Risponderemo via e-mail.', error: 'Non è stato possibile inviare il messaggio. Riprova.', verification: 'Completa il controllo di sicurezza.', privacy: 'Non includere password, documenti o informazioni sensibili non necessarie.' }
+}[locale] ?? null;
+---
+<section class="contact-form-section" aria-labelledby="contact-form-title">
+    <h2 id="contact-form-title">{copy.title}</h2>
+    <form class="contact-form" data-contact-form data-locale={locale} data-sending={copy.sending} data-success={copy.success} data-error={copy.error} data-verification={copy.verification}>
+        <div class="contact-fields">
+            <label>{copy.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+            <label>{copy.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+        </div>
+        <label>{copy.subject}<input name="subject" maxlength="160" required /></label>
+        <label>{copy.message}<textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+        <label class="contact-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEdPZqUZUN5olNfO" data-action="contact" data-theme="auto"></div>
+        <p class="contact-privacy">{copy.privacy}</p>
+        <button class="button primary" type="submit">{copy.send}</button>
+        <p class="contact-status" role="status" aria-live="polite"></p>
+    </form>
+</section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
+<script is:inline>
+document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const status = form.querySelector('.contact-status');
+        const data = new FormData(form);
+        const token = data.get('cf-turnstile-response');
+        if (!token) {
+            status.textContent = form.dataset.verification;
+            return;
+        }
+        button.disabled = true;
+        status.textContent = form.dataset.sending;
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: data.get('name'), email: data.get('email'), subject: data.get('subject'),
+                    message: data.get('message'), website: data.get('website'), locale: form.dataset.locale,
+                    turnstileToken: token
+                })
+            });
+            if (!response.ok) throw new Error('Request failed');
+            form.reset();
+            status.textContent = form.dataset.success;
+        } catch {
+            status.textContent = form.dataset.error;
+        } finally {
+            button.disabled = false;
+            if (window.turnstile) window.turnstile.reset(form.querySelector('.cf-turnstile'));
+        }
+    });
+});
+</script>
+<style>
+.contact-form-section { max-width: 760px; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.contact-form { display: grid; gap: 1rem; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.contact-form label { display: grid; gap: .4rem; color: var(--ink); font-size: .85rem; font-weight: 650; }
+.contact-form input, .contact-form textarea { width: 100%; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--violet); outline-offset: 2px; }
+.contact-form textarea { resize: vertical; }
+.contact-form .button { justify-self: start; cursor: pointer; }
+.contact-form .button:disabled { cursor: wait; opacity: .65; }
+.contact-privacy, .contact-status { margin: 0 !important; color: var(--muted) !important; font-size: .8rem; }
+.contact-status { min-height: 1.3em; }
+.contact-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 580px) { .contact-fields { grid-template-columns: 1fr; } }
+</style>

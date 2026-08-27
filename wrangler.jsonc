@@ -1,0 +1,14 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "luneta-website",
+    "main": "src/worker.js",
+    "compatibility_date": "2026-08-26",
+    "compatibility_flags": ["global_fetch_strictly_public"],
+    "assets": {
+        "binding": "ASSETS",
+        "directory": "./dist",
+        "run_worker_first": ["/api/*"]
+    },
+    "observability": { "enabled": true },
+    "upload_source_maps": true
+}
