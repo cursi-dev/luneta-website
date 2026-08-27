@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublishingResource from '../components/PublishingResource.astro';
+import { getPublishingContent } from '../content/publishingResources.js';
+const content = getPublishingContent('en');
+---
+<BaseLayout lang="en" pagePath="technical-case-study" title={`${content.caseTitle} — Luneta`} description={content.caseIntro}><PublishingResource locale="en" page="technical-case-study" /></BaseLayout>

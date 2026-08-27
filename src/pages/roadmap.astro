@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublishingResource from '../components/PublishingResource.astro';
+import { getPublishingContent } from '../content/publishingResources.js';
+const content = getPublishingContent('en');
+---
+<BaseLayout lang="en" pagePath="roadmap" title={`${content.labels.roadmap} — Luneta`} description={content.roadmapIntro}><PublishingResource locale="en" page="roadmap" /></BaseLayout>
