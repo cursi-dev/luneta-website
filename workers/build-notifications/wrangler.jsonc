@@ -1,0 +1,18 @@
+{
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "name": "luneta-website-build-notifications",
+    "main": "src/index.js",
+    "compatibility_date": "2026-08-26",
+    "observability": { "enabled": true },
+    "queues": {
+        "consumers": [
+            {
+                "queue": "luneta-website-build-events",
+                "max_batch_size": 10,
+                "max_batch_timeout": 10,
+                "max_retries": 3,
+                "dead_letter_queue": "luneta-website-build-events-dlq"
+            }
+        ]
+    }
+}
