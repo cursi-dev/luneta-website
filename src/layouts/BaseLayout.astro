@@ -37,7 +37,7 @@ const resources = {
 const canonical = new URL(localizedPath(locale), Astro.site);
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-current-locale={locale} data-page-path={pagePath}>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -85,7 +85,7 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         <div class="header-actions">
             <details class="language-picker">
                 <summary aria-label={copy.language}>{locale === 'pt-pt' ? 'PT' : locale === 'es-mx' ? 'MX' : locale.toUpperCase()}</summary>
-                <div><a href={localizedPath('en')} lang="en">English</a><a href={localizedPath('fr')} lang="fr">Français</a><a href={localizedPath('de')} lang="de">Deutsch</a><a href={localizedPath('it')} lang="it">Italiano</a><a href={localizedPath('pt')} lang="pt-BR">Português (Brasil)</a><a href={localizedPath('pt-pt')} lang="pt-PT">Português (Portugal)</a><a href={localizedPath('es-mx')} lang="es-MX">Español (México)</a><a href={localizedPath('es')} lang="es-ES">Español (España)</a></div>
+                <div><a href={localizedPath('en')} lang="en" data-language-choice="en">English</a><a href={localizedPath('fr')} lang="fr" data-language-choice="fr">Français</a><a href={localizedPath('de')} lang="de" data-language-choice="de">Deutsch</a><a href={localizedPath('it')} lang="it" data-language-choice="it">Italiano</a><a href={localizedPath('pt')} lang="pt-BR" data-language-choice="pt">Português (Brasil)</a><a href={localizedPath('pt-pt')} lang="pt-PT" data-language-choice="pt-pt">Português (Portugal)</a><a href={localizedPath('es-mx')} lang="es-MX" data-language-choice="es-mx">Español (México)</a><a href={localizedPath('es')} lang="es-ES" data-language-choice="es">Español (España)</a></div>
             </details>
             <a class="language app-store" href={home} aria-label={copy.store}>App Store</a>
             <details class="mobile-menu">
@@ -124,6 +124,39 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         </div>
         <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><a href={localizedPath(locale)}>{copy.language}: {locale === 'pt-pt' ? 'Português (Portugal)' : locale === 'es-mx' ? 'Español (México)' : locale.toUpperCase()}</a></div>
     </footer>
+    <script>
+        import { localizedURL, resolvePreferredLocale } from '../scripts/languageDetection.js';
+
+        const languagePreferenceKey = 'luneta-language';
+        const root = document.documentElement;
+
+        for (const link of document.querySelectorAll('[data-language-choice]')) {
+            link.addEventListener('click', () => {
+                try {
+                    localStorage.setItem(languagePreferenceKey, link.dataset.languageChoice);
+                } catch {
+                    // Navigation still works when storage is unavailable.
+                }
+            });
+        }
+
+        const isCanonicalEnglishPage = root.dataset.currentLocale === 'en'
+            && !location.pathname.startsWith('/en/')
+            && (root.dataset.pagePath || location.pathname === '/');
+
+        if (isCanonicalEnglishPage) {
+            let savedLocale = null;
+            try {
+                savedLocale = localStorage.getItem(languagePreferenceKey);
+            } catch {
+                // Device-language detection remains available without storage.
+            }
+            const preferredLocale = resolvePreferredLocale(savedLocale, navigator.languages ?? [navigator.language]);
+            if (preferredLocale !== 'en') {
+                location.replace(localizedURL(preferredLocale, location.pathname, location.search, location.hash));
+            }
+        }
+    </script>
 </body>
 </html>
 <style is:global>
