@@ -47,6 +47,8 @@ Regras obrigatórias:
 - Traduza conteúdo, títulos, descrições SEO, navegação, labels e textos de acessibilidade.
 - Adapte naturalmente variantes regionais; não trate `pt-BR` e `pt-PT`, ou `es-ES` e `es-MX`, como intercambiáveis quando a redação variar.
 - O seletor de idioma deve preservar a página atual.
+- A detecção automática deve respeitar uma escolha salva, preservar rota, query e fragmento e usar inglês quando nenhum idioma for compatível.
+- Não redirecione o alias `/en` nem páginas 404 automaticamente.
 - Inglês sem prefixo é canônico; `/en` é somente alias compatível.
 - Mantenha `html lang`, canonical, todos os `hreflang` e `x-default` coerentes.
 - Confirme que o sitemap inclui novas páginas localizadas.

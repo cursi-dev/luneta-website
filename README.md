@@ -70,6 +70,8 @@ Por exemplo, o roadmap em português do Brasil fica em `/pt/roadmap`, enquanto a
 
 O seletor de idioma preserva a página atual. A versão `/en/...` usa canonical para a rota inglesa equivalente sem prefixo. Todas as páginas localizadas devem fornecer conteúdo completo; não deve haver fallback silencioso para inglês.
 
+Nas rotas inglesas sem prefixo, o website consulta `navigator.languages` no navegador e abre a mesma página na variante regional compatível. Uma escolha feita no seletor é salva em `localStorage` com a chave `luneta-language` e tem prioridade nas visitas seguintes. Dispositivos sem um idioma suportado permanecem no inglês padrão. O 404 e o alias `/en` não fazem redirecionamento automático.
+
 ## Desenvolvimento local
 
 Requer Node.js 22, a mesma versão usada no CI.
@@ -105,11 +107,12 @@ Para mudanças de conteúdo, navegação ou layout, confira também:
 1. Todas as rotas afetadas em cada idioma.
 2. Desktop e mobile, inclusive ausência de overflow horizontal.
 3. Menu principal, menu mobile, rodapé e seletor de idioma.
-4. Navegação por teclado, foco visível e hierarquia de headings.
-5. Contraste, modo escuro e `prefers-reduced-motion`.
-6. Canonical, `hreflang`, `x-default` e `<html lang>`.
-7. Links internos e conteúdo do sitemap gerado.
-8. Ausência de conteúdo, datas, métricas ou alegações não confirmadas.
+4. Detecção do idioma do dispositivo, preferência salva e fallback em inglês.
+5. Navegação por teclado, foco visível e hierarquia de headings.
+6. Contraste, modo escuro e `prefers-reduced-motion`.
+7. Canonical, `hreflang`, `x-default` e `<html lang>`.
+8. Links internos e conteúdo do sitemap gerado.
+9. Ausência de conteúdo, datas, métricas ou alegações não confirmadas.
 
 O build é gerado em `dist/`, que não deve ser commitado.
 
