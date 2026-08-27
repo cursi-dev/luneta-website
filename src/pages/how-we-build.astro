@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublishingResource from '../components/PublishingResource.astro';
+import { getPublishingContent } from '../content/publishingResources.js';
+const content = getPublishingContent('en');
+---
+<BaseLayout lang="en" pagePath="how-we-build" title={`${content.labels.how} — Luneta`} description={content.concept}><PublishingResource locale="en" page="how-we-build" /></BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublishingResource from '../../components/PublishingResource.astro';
+import { getPublishingContent } from '../../content/publishingResources.js';
+
+const languageTags = { en: 'en', pt: 'pt-BR', 'pt-pt': 'pt-PT', es: 'es-ES', 'es-mx': 'es-MX', fr: 'fr', de: 'de', it: 'it' };
+
+export function getStaticPaths() {
+    const staticLocales = ['en', 'pt', 'pt-pt', 'es', 'es-mx', 'fr', 'de', 'it'];
+    const staticResources = ['how-we-build', 'technical-case-study', 'roadmap'];
+    return staticLocales.flatMap((locale) => staticResources.map((resource) => ({ params: { locale, resource } })));
+}
+
+const { locale, resource } = Astro.params;
+const content = getPublishingContent(locale);
+const meta = {
+    'how-we-build': [content.labels.how, content.concept],
+    'technical-case-study': [content.caseTitle, content.caseIntro],
+    roadmap: [content.labels.roadmap, content.roadmapIntro]
+}[resource];
+---
+<BaseLayout lang={languageTags[locale]} pagePath={resource} title={`${meta[0]} — Luneta`} description={meta[1]}><PublishingResource locale={locale} page={resource} /></BaseLayout>
