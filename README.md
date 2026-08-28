@@ -2,6 +2,8 @@
 
 Website institucional, editorial, de suporte e de transparência do [Luneta](https://helloluneta.app). O projeto usa Astro para gerar páginas estáticas e um Cloudflare Worker para servir os assets e processar o formulário de contato.
 
+[![Website status](https://img.shields.io/website?url=https%3A%2F%2Fhelloluneta.app&style=flat-square&logo=cloudflare&logoColor=white&label=website)](https://helloluneta.app)
+
 ## O que existe no website
 
 - Página institucional do Luneta.
