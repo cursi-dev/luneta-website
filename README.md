@@ -3,6 +3,7 @@
 Website institucional, editorial, de suporte e de transparência do [Luneta](https://helloluneta.app). O projeto usa Astro para gerar páginas estáticas e um Cloudflare Worker para servir os assets e processar o formulário de contato.
 
 [![Website status](https://img.shields.io/website?url=https%3A%2F%2Fhelloluneta.app&style=flat-square&logo=cloudflare&logoColor=white&label=website)](https://helloluneta.app)
+[![License: Proprietary](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](LICENSE)
 
 ## O que existe no website
 
@@ -17,6 +18,7 @@ Website institucional, editorial, de suporte e de transparência do [Luneta](htt
 
 ## Stack e arquitetura
 
+- O inventário consolidado das tecnologias do produto está disponível no [StackShare da Luneta](https://stackshare.io/companies/luneta).
 - [Astro](https://astro.build/) gera o website estático.
 - `@astrojs/sitemap` gera `sitemap-index.xml` e os sitemaps associados.
 - Cloudflare Workers serve o conteúdo de `dist/` e atende `/api/contact`.
@@ -155,4 +157,12 @@ Não execute deploy do website ou dos Workers auxiliares como parte de validaç�
 
 ## Contribuição
 
-Leia [`AGENTS.md`](AGENTS.md) antes de alterar o repositório. Mantenha as mudanças focadas, preserve alterações existentes e nunca trabalhe diretamente em `main`.
+Leia [`CONTRIBUTING.md`](CONTRIBUTING.md) e [`AGENTS.md`](AGENTS.md) antes de alterar o repositório. Mantenha as mudanças focadas, preserve alterações existentes e nunca trabalhe diretamente em `main`.
+
+## Segurança
+
+Não divulgue vulnerabilidades, credenciais ou mensagens de suporte em issues ou pull requests públicos. Consulte [`SECURITY.md`](SECURITY.md) para o processo de reporte responsável e as expectativas de segurança do projeto.
+
+## Licença
+
+Este é um software proprietário. Copyright © 2026 Patrick Fonseca. Todos os direitos são reservados; o acesso ao repositório não concede permissão para usar, copiar, modificar ou distribuir o software. Consulte [`LICENSE`](LICENSE).
