@@ -17,6 +17,7 @@ Website institucional, editorial, de suporte e de transparência do [Luneta](htt
 
 ## Stack e arquitetura
 
+- O inventário consolidado das tecnologias do produto está disponível no [StackShare da Luneta](https://stackshare.io/companies/luneta).
 - [Astro](https://astro.build/) gera o website estático.
 - `@astrojs/sitemap` gera `sitemap-index.xml` e os sitemaps associados.
 - Cloudflare Workers serve o conteúdo de `dist/` e atende `/api/contact`.
