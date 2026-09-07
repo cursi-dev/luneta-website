@@ -1,0 +1,10 @@
+---
+import { privacyUpdates } from '../content/privacyUpdates.js';
+const { locale = 'en', kind = 'policy', start } = Astro.props;
+const content = privacyUpdates[locale];
+if (!content) throw new Error(`Missing privacy locale: ${locale}`);
+---
+{content[kind].map(([heading, ...paragraphs], index) => <>
+    <h2>{start ? `${start + index}. ${heading}` : heading}</h2>
+    {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+</>)}
