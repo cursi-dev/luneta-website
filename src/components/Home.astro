@@ -61,103 +61,264 @@ const t = translations[locale];
 const prefix = locale === 'en' ? '' : `/${locale}`;
 const home = `${prefix}/`;
 const labels = {
-    en: { preview: 'Preview of Luneta on iPhone', screenshot: 'Luneta app showing emotional insights', privacyEyebrow: 'Privacy by design', behind: 'Behind the app', portrait: 'Patrick Fonseca, creator of Luneta and children’s book author' },
-    pt: { preview: 'Prévia do Luneta no iPhone', screenshot: 'App Luneta mostrando insights emocionais', privacyEyebrow: 'Privacidade desde o início', behind: 'Por trás do app', portrait: 'Patrick Fonseca, criador do Luneta e autor infantil' },
-    es: { preview: 'Vista previa de Luneta en iPhone', screenshot: 'App Luneta mostrando información emocional', privacyEyebrow: 'Privacidad desde el diseño', behind: 'Detrás de la app', portrait: 'Patrick Fonseca, creador de Luneta y autor infantil' }
-    , 'es-mx': { preview: 'Vista previa de Luneta en iPhone', screenshot: 'App Luneta mostrando información emocional', privacyEyebrow: 'Privacidad desde el diseño', behind: 'Detrás de la app', portrait: 'Patrick Fonseca, creador de Luneta y autor infantil' }
-    , 'pt-pt': { preview: 'Pré-visualização do Luneta no iPhone', screenshot: 'App Luneta a apresentar informações emocionais', privacyEyebrow: 'Privacidade desde a conceção', behind: 'Por detrás da app', portrait: 'Patrick Fonseca, criador do Luneta e autor infantil' }
-    , fr: { preview: 'Aperçu de Luneta sur iPhone', screenshot: 'L’application Luneta présentant des informations émotionnelles', privacyEyebrow: 'Confidentialité dès la conception', behind: 'À l’origine de l’application', portrait: 'Patrick Fonseca, créateur de Luneta et auteur jeunesse' }
-    , de: { preview: 'Vorschau von Luneta auf dem iPhone', screenshot: 'Luneta-App mit emotionalen Einblicken', privacyEyebrow: 'Datenschutz von Anfang an', behind: 'Hinter der App', portrait: 'Patrick Fonseca, Entwickler von Luneta und Kinderbuchautor' }
-    , it: { preview: 'Anteprima di Luneta su iPhone', screenshot: 'L’app Luneta mostra informazioni emotive', privacyEyebrow: 'Privacy fin dalla progettazione', behind: 'Dietro l’app', portrait: 'Patrick Fonseca, creatore di Luneta e autore per bambini' }
+    en: { preview: 'Preview of Luneta on iPhone', screenshot: 'Luneta Today screen', privacyEyebrow: 'Privacy by design', behind: 'Behind the app', portrait: 'Patrick Fonseca, creator of Luneta and children’s book author' },
+    pt: { preview: 'Prévia do Luneta no iPhone', screenshot: 'Tela Hoje do app Luneta', privacyEyebrow: 'Privacidade desde o início', behind: 'Por trás do app', portrait: 'Patrick Fonseca, criador do Luneta e autor infantil' },
+    es: { preview: 'Vista previa de Luneta en iPhone', screenshot: 'Pantalla Hoy de la app Luneta', privacyEyebrow: 'Privacidad desde el diseño', behind: 'Detrás de la app', portrait: 'Patrick Fonseca, creador de Luneta y autor infantil' }
+    , 'es-mx': { preview: 'Vista previa de Luneta en iPhone', screenshot: 'Pantalla Hoy de la app Luneta', privacyEyebrow: 'Privacidad desde el diseño', behind: 'Detrás de la app', portrait: 'Patrick Fonseca, creador de Luneta y autor infantil' }
+    , 'pt-pt': { preview: 'Pré-visualização do Luneta no iPhone', screenshot: 'Ecrã Hoje da app Luneta', privacyEyebrow: 'Privacidade desde a conceção', behind: 'Por detrás da app', portrait: 'Patrick Fonseca, criador do Luneta e autor infantil' }
+    , fr: { preview: 'Aperçu de Luneta sur iPhone', screenshot: 'Écran Aujourd’hui de l’application Luneta', privacyEyebrow: 'Confidentialité dès la conception', behind: 'À l’origine de l’application', portrait: 'Patrick Fonseca, créateur de Luneta et auteur jeunesse' }
+    , de: { preview: 'Vorschau von Luneta auf dem iPhone', screenshot: 'Luneta-Bildschirm Heute', privacyEyebrow: 'Datenschutz von Anfang an', behind: 'Hinter der App', portrait: 'Patrick Fonseca, Entwickler von Luneta und Kinderbuchautor' }
+    , it: { preview: 'Anteprima di Luneta su iPhone', screenshot: 'Schermata Oggi dell’app Luneta', privacyEyebrow: 'Privacy fin dalla progettazione', behind: 'Dietro l’app', portrait: 'Patrick Fonseca, creatore di Luneta e autore per bambini' }
 }[locale];
+const extra = {
+    en: { accent: { h: 'understand', moments: 'bonds', trust: 'privacy', founder: 'care', close: 'whole' }, howLabel: 'How it works', badges: ['No ads', 'We do not sell data', 'Photos and audio stay on the device'], instagram: 'Instagram @helloluneta', phone: { today: 'Today', hello: 'Hello, Luna', prompt: 'How are you feeling?', hint: 'Every feeling is welcome. Share whenever you are ready.', log: 'Log', awards: 'Achievements' } },
+    pt: { accent: { h: 'entender', moments: 'Laços', trust: 'privacidade', founder: 'com cuidado', close: 'inteiro' }, howLabel: 'Como funciona', badges: ['Sem anúncios', 'Não vendemos dados', 'Fotos e áudios ficam no aparelho'], instagram: 'Instagram @helloluneta', phone: { today: 'Hoje', hello: 'Olá, Luna', prompt: 'Como você está se sentindo?', hint: 'Todo sentimento é bem-vindo. Compartilhe quando se sentir à vontade.', log: 'Registrar', awards: 'Conquistas' } },
+    'pt-pt': { accent: { h: 'compreender', moments: 'Laços', trust: 'privacidade', founder: 'cuidado', close: 'inteiro' }, howLabel: 'Como funciona', badges: ['Sem anúncios', 'Não vendemos dados', 'Fotografias e áudios ficam no dispositivo'], instagram: 'Instagram @helloluneta', phone: { today: 'Hoje', hello: 'Olá, Luna', prompt: 'Como te estás a sentir?', hint: 'Todos os sentimentos são bem-vindos. Partilha quando te sentires à vontade.', log: 'Registar', awards: 'Conquistas' } },
+    es: { accent: { h: 'entender', moments: 'Vínculos', trust: 'privacidad', founder: 'cuidado', close: 'día' }, howLabel: 'Cómo funciona', badges: ['Sin anuncios', 'No vendemos datos', 'Las fotos y los audios permanecen en el dispositivo'], instagram: 'Instagram @helloluneta', phone: { today: 'Hoy', hello: 'Hola, Luna', prompt: '¿Cómo te sientes?', hint: 'Todos los sentimientos son bienvenidos. Comparte cuando te sientas a gusto.', log: 'Registrar', awards: 'Logros' } },
+    'es-mx': { accent: { h: 'entender', moments: 'Lazos', trust: 'privacidad', founder: 'cuidado', close: 'día' }, howLabel: 'Cómo funciona', badges: ['Sin anuncios', 'No vendemos datos', 'Las fotos y los audios permanecen en el dispositivo'], instagram: 'Instagram @helloluneta', phone: { today: 'Hoy', hello: 'Hola, Luna', prompt: '¿Cómo te sientes?', hint: 'Todos los sentimientos son bienvenidos. Comparte cuando te sientas a gusto.', log: 'Registrar', awards: 'Logros' } },
+    fr: { accent: { h: 'comprendre', moments: 'liens', trust: 'confidentialité', founder: 'soin', close: 'journée' }, howLabel: 'Comment ça marche', badges: ['Sans publicité', 'Nous ne vendons pas de données', 'Les photos et les audios restent sur l’appareil'], instagram: 'Instagram @helloluneta', phone: { today: 'Aujourd’hui', hello: 'Bonjour, Luna', prompt: 'Comment te sens-tu ?', hint: 'Chaque émotion est la bienvenue. Partage quand tu te sens prêt.', log: 'Noter', awards: 'Succès' } },
+    de: { accent: { h: 'verstehen', moments: 'Bindungen', trust: 'Datenschutz', founder: 'Sorgfalt', close: 'Tag' }, howLabel: 'So funktioniert es', badges: ['Keine Werbung', 'Wir verkaufen keine Daten', 'Fotos und Audio bleiben auf dem Gerät'], instagram: 'Instagram @helloluneta', phone: { today: 'Heute', hello: 'Hallo, Luna', prompt: 'Wie fühlst du dich?', hint: 'Jedes Gefühl ist willkommen. Teile es, wenn du soweit bist.', log: 'Eintragen', awards: 'Erfolge' } },
+    it: { accent: { h: 'capire', moments: 'Legami', trust: 'privacy', founder: 'cura', close: 'giornata' }, howLabel: 'Come funziona', badges: ['Nessuna pubblicità', 'Non vendiamo dati', 'Foto e audio restano sul dispositivo'], instagram: 'Instagram @helloluneta', phone: { today: 'Oggi', hello: 'Ciao, Luna', prompt: 'Come ti senti?', hint: 'Ogni emozione è benvenuta. Condividi quando ti senti pronto.', log: 'Registra', awards: 'Traguardi' } }
+}[locale];
+const parts = (text, phrase) => {
+    const index = phrase ? text.indexOf(phrase) : -1;
+    if (index < 0) return { before: text, accent: '', after: '' };
+    return { before: text.slice(0, index), accent: phrase, after: text.slice(index + phrase.length) };
+};
+const heading = {
+    h: parts(t.h, extra.accent.h),
+    moments: parts(t.moments, extra.accent.moments),
+    trust: parts(t.trust, extra.accent.trust),
+    founder: parts(t.founder, extra.accent.founder),
+    close: parts(t.close, extra.accent.close)
+};
+const stepOrder = [1, 2, 0, 3];
 ---
 <section class="hero">
     <div class="container hero-grid">
-        <div class="hero-copy"><p class="eyebrow">{t.eyebrow}</p><h1>{t.h}</h1><p class="lead">{t.p}</p><div class="actions"><a class="button primary" href="#how-it-works">{t.cta}</a><a class="text-link" href={`${prefix}/privacy`}>{t.privacy} <span>→</span></a></div></div>
-        <div class="hero-art" aria-label={labels.preview}><div class="iphone"><div class="phone-top"><span></span></div><div class="phone-screen"><img class="app-screenshot" src="/assets/luneta-app-preview.jpg" alt={labels.screenshot} /></div></div></div>
+        <div class="hero-copy">
+            <p class="eyebrow">{t.eyebrow}</p>
+            <h1>{heading.h.before}{heading.h.accent && <em class="s">{heading.h.accent}</em>}{heading.h.after}</h1>
+            <p class="lead">{t.p}</p>
+            <div class="actions">
+                <a class="button primary" href="#how-it-works">{t.cta}</a>
+                <a class="text-link" href={`${prefix}/privacy`}>{t.privacy} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>
+            </div>
+            <ul class="trust">
+                {extra.badges.map((badge, index) => <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        {index === 0 && <><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></>}
+                        {index === 1 && <><rect x="5.5" y="10.5" width="13" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></>}
+                        {index === 2 && <><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></>}
+                    </svg>
+                    {badge}
+                </li>)}
+            </ul>
+        </div>
+        <div class="hero-art">
+            <span class="glow" aria-hidden="true"></span>
+            <span class="orb orb-lg" aria-hidden="true"></span>
+            <span class="orb orb-md" aria-hidden="true"></span>
+            <span class="orb orb-sm" aria-hidden="true"></span>
+            <div class="phone-wrap">
+                <div class="ph b L" role="img" aria-label={labels.screenshot}>
+                    <div class="sb" aria-hidden="true"><span>9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.2 3.2 0 0 0-4.6 0z" fill="currentColor"/><path d="M3.4 6.9a6.6 6.6 0 0 1 9.2 0M1 4.3a10 10 0 0 1 14 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div>
+                    <div class="island" aria-hidden="true"></div>
+                    <div class="scr" aria-hidden="true">
+                        <div class="bhd">
+                            <div class="row"><span class="phone-avatar"></span></div>
+                            <p class="phone-title">{extra.phone.today}</p>
+                            <p>{extra.phone.hello}</p>
+                        </div>
+                        <div class="phone-prompt">
+                            <span class="phone-mascot"></span>
+                            <p class="prompt">{extra.phone.prompt}</p>
+                            <p class="hint">{extra.phone.hint}</p>
+                        </div>
+                        <div class="bnav">
+                            <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.4"/><path d="M9 4.5V3.2h6v1.3"/><path d="M12 16.8s-3.6-2.2-3.6-4.6a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.4-3.6 4.6-3.6 4.6z"/></svg>{extra.phone.log}</div>
+                            <div class="rowb">
+                                <div class="bar">
+                                    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>{extra.phone.today}</span></div>
+                                    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><span>{extra.phone.awards}</span></div>
+                                </div>
+                                <div class="sw"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5.1 4.3"/></svg></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hi" aria-hidden="true"></div>
+                </div>
+            </div>
+            <img class="mascot-big" src="/assets/luneta-telescope.png" alt="" />
+        </div>
     </div>
 </section>
 
-<section id="how-it-works" class="story"><div class="container"><div class="section-head"><h2>{t.moments}</h2><p>{t.intro}</p></div><div class="story-list">{t.steps.map((step) => <article><h3>{step[0]}</h3><p>{step[1]}</p></article>)}</div></div></section>
+<section id="how-it-works" class="blk">
+    <div class="container">
+        <div class="sh">
+            <p class="eyebrow">{extra.howLabel}</p>
+            <h2>{heading.moments.before}{heading.moments.accent && <em class="s">{heading.moments.accent}</em>}{heading.moments.after}</h2>
+            <p>{t.intro}</p>
+        </div>
+        <div class="steps">
+            {stepOrder.map((index) => {
+                const [title, body] = t.steps[index];
+                return <article class="step">
+                    <span class="step-icon" aria-hidden="true">
+                        {index === 1 && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c1.8 2 5.2 2 7 0"/><circle cx="9.3" cy="10" r=".9" fill="currentColor"/><circle cx="14.7" cy="10" r=".9" fill="currentColor"/></svg>}
+                        {index === 2 && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7" rx=".8"/><rect x="10.5" y="6" width="3" height="12" rx=".8"/><rect x="15.5" y="13" width="3" height="5" rx=".8"/></svg>}
+                        {index === 0 && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6.5" r="2.2"/><circle cx="17" cy="6.5" r="2.2"/><circle cx="12" cy="11.5" r="1.7"/><path d="M4.5 20v-6.5a2.5 2.5 0 0 1 5 0V20M14.5 20v-6.5a2.5 2.5 0 0 1 5 0V20M10.5 20v-3.6a1.5 1.5 0 0 1 3 0V20"/></svg>}
+                        {index === 3 && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>}
+                    </span>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                    {index === 1 && <div class="emo" aria-hidden="true">😊😌🤩😢😠😨</div>}
+                </article>;
+            })}
+        </div>
+    </div>
+</section>
 
-<section class="privacy-section"><div class="container privacy-grid"><div class="section-head"><p class="eyebrow">{labels.privacyEyebrow}</p><h2>{t.trust}</h2><p>{t.trustIntro}</p><a class="text-link" href={`${prefix}/privacy`}>{t.privacyLink} <span>→</span></a></div><div class="privacy-list">{t.points.map((point) => <article><span></span><div><h3>{point[0]}</h3><p>{point[1]}</p></div></article>)}</div></div></section>
+<section class="blk priv">
+    <div class="container priv-grid">
+        <div class="sh">
+            <p class="eyebrow">{labels.privacyEyebrow}</p>
+            <h2>{heading.trust.before}{heading.trust.accent && <em class="s">{heading.trust.accent}</em>}{heading.trust.after}</h2>
+            <p>{t.trustIntro}</p>
+            <p class="more"><a class="text-link" href={`${prefix}/privacy`}>{t.privacyLink} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a></p>
+        </div>
+        <div class="pcards">
+            {t.points.map((point, index) => <article class="pcard">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {index === 0 && <><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8"/></>}
+                    {index === 1 && <><rect x="5.5" y="10.5" width="13" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></>}
+                    {index === 2 && <><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></>}
+                    {index === 3 && <><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></>}
+                </svg>
+                <h3>{point[0]}</h3>
+                <p>{point[1]}</p>
+            </article>)}
+        </div>
+    </div>
+</section>
 
-<section id="about" class="founder"><div class="container founder-grid"><img src="/assets/patrick-fonseca.jpg" alt={labels.portrait} /><div><p class="eyebrow">{labels.behind}</p><h2>{t.founder}</h2><p class="bio">{t.founderCopy}</p><p class="person"><strong>Patrick Fonseca</strong><span>{t.role}</span></p><div class="founder-links"><a class="text-link" href="https://www.amazon.com.br/dr-bicicletinha-magia-dos-sorrisos/dp/6552287275" target="_blank" rel="noreferrer">{t.bookLink} <span>↗</span></a><a class="text-link" href="https://www.linkedin.com/in/patrickfcf/" target="_blank" rel="noreferrer">{t.linkedin} <span>↗</span></a></div></div></div></section>
+<section id="about" class="blk">
+    <div class="container founder-grid">
+        <img src="/assets/patrick-fonseca.jpg" alt={labels.portrait} />
+        <div class="sh">
+            <p class="eyebrow">{labels.behind}</p>
+            <h2>{heading.founder.before}{heading.founder.accent && <em class="s">{heading.founder.accent}</em>}{heading.founder.after}</h2>
+            <p>{t.founderCopy}</p>
+            <p class="person"><strong>Patrick Fonseca</strong><span>{t.role}</span></p>
+            <div class="actions founder-links">
+                <a class="text-link" href="https://www.amazon.com.br/dr-bicicletinha-magia-dos-sorrisos/dp/6552287275" target="_blank" rel="noreferrer">{t.bookLink} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                <a class="text-link" href="https://www.linkedin.com/in/patrickfcf/" target="_blank" rel="noreferrer">{t.linkedin} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                <a class="text-link" href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">{extra.instagram} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
 
-<section class="follow"><div class="container"><p>{t.follow}</p><div><a href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">Instagram <span>@helloluneta</span></a><a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X <span>@lunetaapp</span></a></div></div></section>
-
-<section class="closing"><div class="container"><h2>{t.close}</h2><div class="actions"><a class="button primary" href="mailto:support@helloluneta.app">{t.contact}</a><a class="text-link" href={`${prefix}/support`}>{t.support} <span>→</span></a></div></div></section>
+<section class="closing">
+    <div class="container">
+        <div class="closing-card">
+            <h2>{heading.close.before}{heading.close.accent && <em class="s">{heading.close.accent}</em>}{heading.close.after}</h2>
+            <div class="actions">
+                <a class="button" href="mailto:support@helloluneta.app">{t.contact}</a>
+                <a class="text-link" href={`${prefix}/support`}>{t.support} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
 
 <style>
-.eyebrow{margin:0 0 16px;color:var(--violet);font-size:.73rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.hero{padding:92px 0 112px;overflow:hidden}.hero-grid{min-height:600px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.hero-copy{position:relative;z-index:2}.hero h1,.section-head h2,.founder h2,.closing h2{margin:0;line-height:.98;letter-spacing:-.06em}.hero h1{max-width:680px;font-size:clamp(3.7rem,6.7vw,6rem)}.lead{max-width:570px;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.08rem}.actions{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap}.text-link{display:inline-flex;align-items:center;gap:.45rem;color:#4d4854;font-size:.9rem;font-weight:650}.text-link span{color:var(--violet)}.text-link:hover{color:var(--violet)}.hero-art{height:560px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:430px;height:430px;border:1px solid #dfd6f7;border-radius:50%}.orbit:before,.orbit:after{content:'';position:absolute;border:1px solid #eee8fa;border-radius:50%;inset:38px}.orbit:after{inset:86px}.galaxy{position:absolute;width:410px;height:410px;object-fit:cover;border-radius:50%;opacity:.94;filter:saturate(.8)}.telescope{position:relative;width:min(360px,75%);z-index:2;filter:drop-shadow(0 24px 30px #35126929)}.story{padding:108px 0;border-top:1px solid var(--line)}.section-head{max-width:660px}.section-head h2,.founder h2{font-size:clamp(2.8rem,5vw,4.7rem)}.section-head>p:not(.eyebrow){max-width:560px;margin:1.2rem 0 0;color:var(--muted)}.story-list{margin-top:64px;border-top:1px solid var(--line)}.story-list article{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:8vw;padding:28px 0;border-bottom:1px solid var(--line)}.story-list h3{margin:0;font-size:1.08rem;letter-spacing:-.02em}.story-list p{max-width:580px;margin:0;color:var(--muted)}.privacy-section{padding:108px 0;background:#f4f1fa}.privacy-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:10vw}.privacy-section .section-head .text-link{margin-top:1.6rem}.privacy-list{border-top:1px solid #dcd6e7}.privacy-list article{display:grid;grid-template-columns:18px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid #dcd6e7}.privacy-list article>span{width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--violet)}.privacy-list h3{margin:0 0 4px;font-size:1rem}.privacy-list p{margin:0;color:var(--muted);font-size:.92rem}.founder{padding:108px 0}.founder-grid{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,600px);gap:8vw;align-items:center}.founder img{width:300px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:20px}.bio{max-width:560px;margin:1.4rem 0;color:var(--muted);font-size:1.02rem}.person{display:flex;flex-direction:column;margin:1.5rem 0}.person span{color:var(--muted);font-size:.84rem}.follow{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.follow .container{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:2rem}.follow p{font-weight:650}.follow div{display:flex;gap:2rem}.follow a{font-size:.88rem;font-weight:650}.follow a span{margin-left:.35rem;color:var(--muted);font-weight:450}.closing{padding:120px 0}.closing .container{display:flex;align-items:flex-end;justify-content:space-between;gap:3rem}.closing h2{max-width:740px;font-size:clamp(3rem,5.8vw,5.5rem)}.closing .actions{flex:none}@media(max-width:820px){.hero{padding:68px 0 84px}.hero-grid{min-height:auto;grid-template-columns:1fr}.hero-art{height:390px}.galaxy,.orbit{width:320px;height:320px}.hero h1{font-size:clamp(3.2rem,13vw,5rem)}.story,.privacy-section,.founder{padding:80px 0}.privacy-grid{grid-template-columns:1fr;gap:54px}.founder-grid{grid-template-columns:180px 1fr;gap:36px}.founder img{width:180px}.closing{padding:90px 0}.closing .container{display:block}.closing .actions{margin-top:2rem}}@media(max-width:580px){.hero-art{height:330px}.galaxy,.orbit{width:275px;height:275px}.story-list article{grid-template-columns:1fr;gap:8px}.founder-grid{grid-template-columns:1fr}.founder img{width:160px;aspect-ratio:1;border-radius:50%}.follow .container{padding:24px 0;display:block}.follow div{margin-top:12px;display:grid;gap:8px}.closing h2{font-size:3rem}}
-</style>
-<style>
-.text-link { color: var(--muted); }
-.founder-links { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
-.hero { padding: 64px 0 80px; }
-.hero-grid { min-height: 530px; gap: 72px; }
-.hero-art { height: 520px; }
-.galaxy, .orbit { display: none; }
-.telescope { display: none; }
-.iphone {
-    position: relative;
-    z-index: 2;
-    width: 248px;
-    height: 510px;
-    padding: 9px;
-    background: #1a181d;
-    border: 2px solid #5c5862;
-    border-radius: 51px;
-    box-shadow: 0 34px 70px #24133938, 0 10px 28px #7650e820, inset 0 0 0 1px #ffffff30;
-    transform: rotate(4deg);
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1,.sh h2,.closing-card h2{margin:0;font-weight:700;line-height:1.04;letter-spacing:-.035em}
+.hero h1{max-width:640px;font-size:clamp(2.75rem,5.6vw,4.9rem)}
+.lead{max-width:540px;margin:24px 0 32px;color:var(--muted);font-size:19px}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1.3 Manrope,sans-serif}
+.trust svg,.step-icon,.pcard svg{color:var(--brand-ink)}
+.hero-art{position:relative;height:600px;display:grid;place-items:center}
+.orb{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent)}
+.orb-lg{width:520px;height:520px}.orb-md{width:420px;height:420px}.orb-sm{width:320px;height:320px}
+.glow{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(165,93,255,.30),rgba(143,71,255,.08) 55%,transparent 70%)}
+.mascot-big{position:absolute;left:-10px;bottom:40px;z-index:3;width:200px;height:200px;border-radius:44px;object-fit:cover;box-shadow:0 24px 50px rgba(80,30,160,.35);transform:rotate(-6deg)}
+.phone-wrap{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) scale(.66) rotate(3deg)}
+.ph{width:393px;height:852px;position:relative;overflow:hidden;flex:none;border-radius:55px;background:#fff;color:#1B1B1B;box-shadow:0 0 0 9px #16151a,0 0 0 10.5px #3b3941,0 28px 60px rgba(20,10,40,.28);font-family:Manrope,sans-serif}
+.ph *{margin:0}
+.island{position:absolute;top:11px;left:50%;z-index:60;width:124px;height:36px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.sb{position:absolute;top:0;left:0;right:0;z-index:50;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0 50px;color:#fff;font:600 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.sb .r{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;z-index:60;width:139px;height:5px;border-radius:3px;background:#000;transform:translateX(-50%)}
+.scr{position:absolute;inset:0;overflow:hidden}
+.bhd{padding:62px 20px 16px;border-radius:0 0 28px 28px;background:linear-gradient(90deg,#7B38DC,#8D47E6,#9254D4);color:#fff}
+.bhd .row{display:flex;align-items:center;min-height:44px}
+.phone-avatar,.phone-mascot{display:block;background:url('/assets/luneta-telescope.png') center/cover}
+.phone-avatar{width:48px;height:48px;border-radius:50%}
+.phone-title{margin-top:12px;font:400 24px/1.25 Manrope,sans-serif}
+.bhd>p{margin-top:4px;font:400 14px/1.35 Manrope,sans-serif}
+.phone-prompt{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;text-align:center}
+.phone-mascot{width:112px;height:112px;border-radius:26px}
+.phone-prompt .prompt{font:400 20px/1.3 Manrope,sans-serif;color:#1B1B1B}
+.phone-prompt .hint{font:400 14px/1.4 Manrope,sans-serif;color:#666072}
+.bnav{position:absolute;left:16px;right:16px;bottom:42px;z-index:40}
+.bnav .ci{display:flex;align-items:center;gap:8px;width:max-content;height:64px;margin:0 0 8px auto;padding:0 22px;border-radius:999px;background:#8F47FF;color:#fff;box-shadow:0 8px 20px rgba(143,71,255,.3);font:600 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.bnav .rowb{display:flex;gap:8px;align-items:center}
+.bnav .bar{flex:1;height:64px;display:flex;gap:4px;padding:4px;border:.5px solid rgba(60,60,67,.29);border-radius:999px;background:rgba(245,245,245,.86);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.bnav .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:999px;color:#1B1B1B;font:400 12px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.bnav .tab.on{background:rgba(143,71,255,.14);color:#8F47FF;font-weight:700}
+.bnav .sw{display:grid;place-items:center;width:64px;height:64px;border:.5px solid rgba(60,60,67,.29);border-radius:50%;background:rgba(245,245,245,.86);color:#8F47FF;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.blk{padding:104px 0;border-top:1px solid var(--line)}
+.sh{max-width:720px}
+.sh h2{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-.03em}
+.sh p{margin:18px 0 0;color:var(--muted);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.step,.pcard{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--surface)}
+.step{padding:26px;border-radius:24px}
+.step-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--soft)}
+.step h3{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.step p,.pcard p{margin:0;color:var(--muted)}
+.step p{font-size:16px}
+.emo{font-size:24px}
+.priv{background:var(--soft)}
+.priv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.more{margin-top:24px}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{padding:22px;border-radius:20px}
+.pcard h3{margin:12px 0 4px;font-size:17px}
+.pcard p{font-size:15px}
+.founder-grid{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center}
+.founder-grid img{width:300px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:28px}
+.person{margin-top:20px;color:var(--ink);font-weight:700}
+.person span{display:block;color:var(--muted);font-size:15px;font-weight:500}
+.founder-links{margin-top:12px}
+.closing{padding:104px 0}
+.closing-card{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:64px;border-radius:36px;background:linear-gradient(118deg,#7B38DC,#8F47FF 55%,#A55DFF);color:#fff}
+.closing-card h2{max-width:700px;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.05;letter-spacing:-.03em}
+.closing-card .button{background:#fff;color:#672ABD}
+.closing-card .text-link{color:#fff}
+@media(max-width:900px){
+.hero-grid,.priv-grid,.founder-grid{grid-template-columns:1fr}
+.hero-art{height:470px}
+.phone-wrap{transform:translate(-50%,-50%) scale(.5) rotate(3deg)}
+.mascot-big{left:4%;bottom:30px;width:130px;height:130px;border-radius:30px}
+.steps{grid-template-columns:1fr 1fr}
 }
-.phone-top { position: absolute; z-index: 3; top: 17px; left: 50%; width: 76px; height: 23px; transform: translateX(-50%); background: #121014; border-radius: 20px; }
-.phone-top span { position: absolute; right: 12px; top: 8px; width: 6px; height: 6px; background: #29252e; border-radius: 50%; }
-.phone-screen { height: 100%; background: #8f42ff; border-radius: 41px; overflow: hidden; }
-.app-screenshot { width: 100%; height: 100%; display: block; object-fit: cover; }
-.story, .privacy-section, .founder { padding: 84px 0; }
-.story-list { margin-top: 44px; }
-.story-list article { padding: 23px 0; }
-.privacy-grid { gap: 7vw; }
-.privacy-list article { padding: 18px 0; }
-.founder-grid { gap: 6vw; }
-.follow .container { min-height: 76px; }
-.closing { padding: 88px 0; }
-.project-plan { padding: 88px 0; background: var(--ink); color: var(--page, #fbfbfd); }
-.plan-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 4rem; }
-.project-plan .section-head { max-width: 720px; }
-.project-plan .section-head > p:not(.eyebrow) { color: color-mix(in srgb, var(--page, #fbfbfd) 65%, transparent); }
-.plan-button { flex: none; border-color: color-mix(in srgb, var(--page, #fbfbfd) 25%, transparent); color: var(--page, #fbfbfd); }
-.plan-list { margin-top: 46px; border-top: 1px solid color-mix(in srgb, var(--page, #fbfbfd) 18%, transparent); }
-.plan-list article { display: grid; grid-template-columns: 54px 1fr auto; gap: 30px; align-items: start; padding: 27px 0; border-bottom: 1px solid color-mix(in srgb, var(--page, #fbfbfd) 18%, transparent); }
-.plan-number { color: var(--violet); font-size: .8rem; font-weight: 750; }
-.plan-list h3 { margin: 0 0 5px; font-size: 1.08rem; }
-.plan-list p { max-width: 690px; margin: 0; color: color-mix(in srgb, var(--page, #fbfbfd) 62%, transparent); }
-.plan-status { padding: 4px 9px; border: 1px solid color-mix(in srgb, var(--page, #fbfbfd) 22%, transparent); border-radius: 999px; color: color-mix(in srgb, var(--page, #fbfbfd) 72%, transparent); font-size: .68rem; font-weight: 650; }
-.plan-note { margin: 20px 0 0; color: color-mix(in srgb, var(--page, #fbfbfd) 48%, transparent); font-size: .76rem; }
-.privacy-section { background: var(--soft); }
-@media (max-width: 820px) {
-    .hero { padding: 52px 0 66px; }
-    .hero-grid { gap: 34px; }
-    .hero-art { height: 470px; }
-    .iphone { width: 220px; height: 452px; border-radius: 45px; }
-    .phone-screen { border-radius: 36px; }
-    .plan-head { display: block; }
-    .plan-button { margin-top: 30px; }
-    .plan-list article { grid-template-columns: 42px 1fr; }
-    .plan-status { grid-column: 2; justify-self: start; }
-    .story, .privacy-section, .founder { padding: 68px 0; }
-    .privacy-grid { gap: 42px; }
-    .closing { padding: 72px 0; }
-}
-@media (max-width: 580px) {
-    .hero-art { height: 420px; }
-    .iphone { width: 202px; height: 415px; }
-    .plan-list article { grid-template-columns: 32px 1fr; gap: 14px; }
-    .project-plan { padding: 68px 0; }
-}
-@media (prefers-color-scheme: dark) {
-    .privacy-list { border-color: var(--line); }
-    .privacy-list article { border-color: var(--line); }
+@media(max-width:560px){
+.hero{padding:44px 0 56px}
+.hero h1{font-size:2.6rem}
+.lead{font-size:17px}
+.actions .button{width:100%}
+.steps,.pcards{grid-template-columns:1fr}
+.blk{padding:68px 0}
+.founder-grid img{width:160px;aspect-ratio:1;border-radius:50%}
+.closing-card{display:block;padding:36px 24px;border-radius:28px}
+.closing-card .actions{margin-top:24px}
+.trust li{font-size:13px}
 }
 </style>

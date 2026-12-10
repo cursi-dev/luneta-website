@@ -5,14 +5,14 @@ const prefixes = { en: '', pt: '/pt', 'pt-pt': '/pt-pt', es: '/es', 'es-mx': '/e
 const home = `${prefixes[locale]}/`;
 const localizedPath = (targetLocale, path = pagePath) => `${prefixes[targetLocale]}${path ? `/${path}` : '/'}`;
 const copy = {
-    en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', store: 'Luneta on the App Store — coming soon', menu: 'Open menu', tagline: 'A gentle space for family emotions.', language: 'Language' },
-    pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', store: 'Luneta na App Store — em breve', menu: 'Abrir menu', tagline: 'Um espaço gentil para emoções em família.', language: 'Idioma' },
-    'pt-pt': { skip: 'Saltar para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Apoio', store: 'Luneta na App Store — brevemente', menu: 'Abrir menu', tagline: 'Um espaço acolhedor para as emoções em família.', language: 'Idioma' },
-    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en la App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' },
-    'es-mx': { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', store: 'Luneta en App Store — próximamente', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma' },
-    fr: { skip: 'Aller au contenu', home: 'Accueil de Luneta', nav: 'Navigation principale', how: 'Comment ça marche', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance', store: 'Luneta sur l’App Store — bientôt disponible', menu: 'Ouvrir le menu', tagline: 'Un espace bienveillant pour les émotions en famille.', language: 'Langue' },
-    de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', store: 'Luneta im App Store — bald verfügbar', menu: 'Menü öffnen', tagline: 'Ein behutsamer Raum für Gefühle in der Familie.', language: 'Sprache' },
-    it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', store: 'Luneta su App Store — prossimamente', menu: 'Apri menu', tagline: 'Uno spazio gentile per le emozioni in famiglia.', language: 'Lingua' }
+    en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', choices: 'Privacy choices', store: 'Luneta on the App Store — coming soon', soon: 'Coming soon', soonStore: 'on the App Store', menu: 'Open menu', tagline: 'A gentle space for family emotions.', language: 'Language', languageName: 'English', product: 'Product', legalHub: 'Legal center', behind: 'Behind the scenes' },
+    pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', choices: 'Escolhas de privacidade', store: 'Luneta na App Store — em breve', soon: 'Em breve', soonStore: 'na App Store', menu: 'Abrir menu', tagline: 'Um espaço gentil para emoções em família.', language: 'Idioma', languageName: 'Português (Brasil)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
+    'pt-pt': { skip: 'Saltar para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Apoio', choices: 'Opções de Privacidade', store: 'Luneta na App Store — brevemente', soon: 'Brevemente', soonStore: 'na App Store', menu: 'Abrir menu', tagline: 'Um espaço acolhedor para as emoções em família.', language: 'Idioma', languageName: 'Português (Portugal)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
+    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en la App Store — próximamente', soon: 'Próximamente', soonStore: 'en la App Store', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma', languageName: 'Español (España)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
+    'es-mx': { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en App Store — próximamente', soon: 'Próximamente', soonStore: 'en App Store', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma', languageName: 'Español (México)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
+    fr: { skip: 'Aller au contenu', home: 'Accueil de Luneta', nav: 'Navigation principale', how: 'Comment ça marche', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance', choices: 'Options de confidentialité', store: 'Luneta sur l’App Store — bientôt disponible', soon: 'Bientôt', soonStore: 'sur l’App Store', menu: 'Ouvrir le menu', tagline: 'Un espace bienveillant pour les émotions en famille.', language: 'Langue', languageName: 'Français', product: 'Produit', legalHub: 'Centre juridique', behind: 'Coulisses' },
+    de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', choices: 'Datenschutzoptionen', store: 'Luneta im App Store — bald verfügbar', soon: 'Bald', soonStore: 'im App Store', menu: 'Menü öffnen', tagline: 'Ein behutsamer Raum für Gefühle in der Familie.', language: 'Sprache', languageName: 'Deutsch', product: 'Produkt', legalHub: 'Rechtliches', behind: 'Hinter den Kulissen' },
+    it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', choices: 'Opzioni privacy', store: 'Luneta su App Store — prossimamente', soon: 'Prossimamente', soonStore: 'su App Store', menu: 'Apri menu', tagline: 'Uno spazio gentile per le emozioni in famiglia.', language: 'Lingua', languageName: 'Italiano', product: 'Prodotto', legalHub: 'Centro legale', behind: 'Dietro le quinte' }
 }[locale];
 const guidance = {
     en: { age: 'Age guide', accessibility: 'Accessibility' },
@@ -35,6 +35,7 @@ const resources = {
     it: { label: 'Risorse', how: 'Come costruiamo', caseStudy: 'Caso di studio tecnico', roadmap: 'Roadmap pubblica' }
 }[locale];
 const canonical = new URL(localizedPath(locale), Astro.site);
+const current = (path) => pagePath === path ? 'page' : undefined;
 ---
 <!doctype html>
 <html lang={lang} data-current-locale={locale} data-page-path={pagePath}>
@@ -42,8 +43,8 @@ const canonical = new URL(localizedPath(locale), Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111015" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FBFAFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0716" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/assets/app-icon.png" />
     <link rel="shortcut icon" type="image/png" href="/assets/app-icon.png" />
     <link rel="apple-touch-icon" href="/assets/app-icon.png" />
@@ -68,39 +69,35 @@ const canonical = new URL(localizedPath(locale), Astro.site);
         </a>
         <nav aria-label={copy.nav}>
             <a href={`${home}#how-it-works`}>{copy.how}</a>
-            <details class="resources-menu">
-                <summary>{resources.label}</summary>
-                <div>
-                    <a href={localizedPath(locale, 'how-we-build')}>{resources.how}</a>
-                    <a href={localizedPath(locale, 'technical-case-study')}>{resources.caseStudy}</a>
-                    <a href={localizedPath(locale, 'roadmap')}>{resources.roadmap}</a>
-                </div>
-            </details>
-            <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
-            <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
-            <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
-            <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
-            <a href={localizedPath(locale, 'support')}>{copy.support}</a>
+            <a href={localizedPath(locale, 'age-suitability')} aria-current={current('age-suitability')}>{guidance.age}</a>
+            <a href={localizedPath(locale, 'accessibility')} aria-current={current('accessibility')}>{guidance.accessibility}</a>
+            <a href={localizedPath(locale, 'privacy')} aria-current={current('privacy')}>{copy.privacy}</a>
+            <a href={localizedPath(locale, 'support')} aria-current={current('support')}>{copy.support}</a>
         </nav>
         <div class="header-actions">
             <details class="language-picker">
-                <summary aria-label={copy.language}>{locale === 'pt-pt' ? 'PT' : locale === 'es-mx' ? 'MX' : locale.toUpperCase()}</summary>
+                <summary aria-label={`${copy.language}: ${copy.languageName}`}>{locale === 'pt-pt' ? 'PT' : locale === 'es-mx' ? 'MX' : locale.toUpperCase()}</summary>
                 <div><a href={localizedPath('en')} lang="en" data-language-choice="en">English</a><a href={localizedPath('fr')} lang="fr" data-language-choice="fr">Français</a><a href={localizedPath('de')} lang="de" data-language-choice="de">Deutsch</a><a href={localizedPath('it')} lang="it" data-language-choice="it">Italiano</a><a href={localizedPath('pt')} lang="pt-BR" data-language-choice="pt">Português (Brasil)</a><a href={localizedPath('pt-pt')} lang="pt-PT" data-language-choice="pt-pt">Português (Portugal)</a><a href={localizedPath('es-mx')} lang="es-MX" data-language-choice="es-mx">Español (México)</a><a href={localizedPath('es')} lang="es-ES" data-language-choice="es">Español (España)</a></div>
             </details>
-            <a class="language app-store" href={home} aria-label={copy.store}>App Store</a>
+            <p class="soon" aria-label={copy.store}>
+                <svg width="18" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+                <span>{copy.soon}<small>{copy.soonStore}</small></span>
+            </p>
             <details class="mobile-menu">
                 <summary aria-label={copy.menu}><span></span><span></span></summary>
                 <div>
                     <a href={`${home}#how-it-works`}>{copy.how}</a>
+                    <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
+                    <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
+                    <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+                    <a href={localizedPath(locale, 'support')}>{copy.support}</a>
                     <strong>{resources.label}</strong>
                     <a href={localizedPath(locale, 'how-we-build')}>{resources.how}</a>
                     <a href={localizedPath(locale, 'technical-case-study')}>{resources.caseStudy}</a>
                     <a href={localizedPath(locale, 'roadmap')}>{resources.roadmap}</a>
-                    <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
-                    <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
-                    <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+                    <strong>{copy.legalHub}</strong>
+                    <a href={localizedPath(locale, 'privacy-choices')}>{copy.choices}</a>
                     <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
-                    <a href={localizedPath(locale, 'support')}>{copy.support}</a>
                 </div>
             </details>
         </div>
@@ -108,21 +105,35 @@ const canonical = new URL(localizedPath(locale), Astro.site);
     <main id="conteudo"><slot /></main>
     <footer>
         <div class="footer-top">
-            <div><a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a><p>{copy.tagline}</p></div>
-            <div class="footer-links">
-                <a href={localizedPath(locale, 'how-we-build')}>{resources.how}</a>
-                <a href={localizedPath(locale, 'technical-case-study')}>{resources.caseStudy}</a>
-                <a href={localizedPath(locale, 'roadmap')}>{resources.roadmap}</a>
-                <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
-                <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
-                <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
-                <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
-                <a href={localizedPath(locale, 'support')}>{copy.support}</a>
-                <a href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">Instagram</a>
-                <a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X</a>
+            <div>
+                <a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a>
+                <p>{copy.tagline}</p>
+            </div>
+            <div class="footer-cols">
+                <div>
+                    <h2>{copy.product}</h2>
+                    <a href={`${home}#how-it-works`}>{copy.how}</a>
+                    <a href={localizedPath(locale, 'age-suitability')}>{guidance.age}</a>
+                    <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
+                    <a href={localizedPath(locale, 'roadmap')}>{resources.roadmap}</a>
+                </div>
+                <div>
+                    <h2>{copy.legalHub}</h2>
+                    <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
+                    <a href={localizedPath(locale, 'privacy-choices')}>{copy.choices}</a>
+                    <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
+                    <a href={localizedPath(locale, 'support')}>{copy.support}</a>
+                </div>
+                <div>
+                    <h2>{copy.behind}</h2>
+                    <a href={localizedPath(locale, 'how-we-build')}>{resources.how}</a>
+                    <a href={localizedPath(locale, 'technical-case-study')}>{resources.caseStudy}</a>
+                    <a href="https://www.instagram.com/helloluneta/" target="_blank" rel="noreferrer">Instagram</a>
+                    <a href="https://x.com/lunetaapp" target="_blank" rel="noreferrer">X</a>
+                </div>
             </div>
         </div>
-        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><a href={localizedPath(locale)}>{copy.language}: {locale === 'pt-pt' ? 'Português (Portugal)' : locale === 'es-mx' ? 'Español (México)' : locale.toUpperCase()}</a></div>
+        <div class="footer-bottom"><span>© 2026 Patrick Fonseca</span><span>{copy.language}: {copy.languageName}</span></div>
     </footer>
     <script>
         import { localizedURL, resolvePreferredLocale } from '../scripts/languageDetection.js';
@@ -160,109 +171,93 @@ const canonical = new URL(localizedPath(locale), Astro.site);
 </body>
 </html>
 <style is:global>
-@font-face{font-family:"Instrument Serif";src:url('/assets/instrument-serif.ttf') format('truetype');font-display:swap}:root{--ink:#17151b;--muted:#68646f;--line:#e8e7ec;--soft:#f5f3fa;--violet:#7650e8;--violet-dark:#5f39d3}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;color:var(--ink);background:#fbfbfd;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{max-width:100%}.skip{position:fixed;left:1rem;top:-5rem;background:var(--ink);color:#fff;padding:.75rem 1rem;border-radius:10px;z-index:100}.skip:focus{top:1rem}.site-header{width:min(900px,calc(100% - 32px));height:64px;margin:16px auto 0;padding:0 12px 0 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:16px;z-index:50;background:#ffffffed;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px #1b102014;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:9px;font-size:1.08rem;font-weight:720;letter-spacing:-.025em}.brand img{width:36px;height:36px;border-radius:10px}.site-header nav{display:flex;align-items:center;gap:1.8rem;font-size:.86rem;font-weight:560}.site-header nav a,.language{color:#55515c;transition:color .18s ease}.site-header nav a:hover,.language:hover{color:var(--violet)}.header-actions{display:flex;align-items:center;gap:.55rem}.language{display:grid;place-items:center;min-width:40px;height:38px;border:1px solid var(--line);border-radius:12px;font-size:.76rem;font-weight:700}.mobile-menu{display:none;position:relative}.mobile-menu summary{width:40px;height:38px;display:grid;place-content:center;gap:5px;list-style:none;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{display:block;width:17px;height:1.5px;background:var(--ink)}.mobile-menu>div{position:absolute;right:0;top:48px;width:210px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #1b10201c}.mobile-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:.9rem}.mobile-menu a:hover{background:var(--soft)}.container{width:min(1080px,calc(100% - 40px));margin-inline:auto}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.72rem 1.15rem;border:1px solid var(--line);border-radius:12px;font-size:.9rem;font-weight:650;transition:transform .18s ease,background .18s ease}.button.primary{border-color:var(--violet);background:var(--violet);color:#fff}.button:hover{transform:translateY(-1px)}.button.primary:hover{background:var(--violet-dark)}footer{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:56px 0 28px;border-top:1px solid var(--line)}.footer-top{display:flex;justify-content:space-between;gap:2rem;align-items:flex-start}.footer-brand img{width:34px;height:34px}.footer-top p{margin:.7rem 0 0;color:var(--muted);font-size:.86rem}.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.84rem;color:#55515c}.footer-links a:hover,.footer-bottom a:hover{color:var(--violet)}.footer-bottom{display:flex;justify-content:space-between;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:#85818b;font-size:.76rem}.legal-hero{padding:112px 0 46px}.legal-hero .container{max-width:1080px}.legal-hero .eyebrow{margin:0 0 14px;color:var(--violet);font-size:.72rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}.legal-hero h1{max-width:760px;margin:0;font-size:clamp(2.7rem,6vw,5rem);line-height:1;letter-spacing:-.055em}.legal-hero p{max-width:620px;margin:1.2rem 0;color:var(--muted);font-size:1.03rem}.legal-hero small{color:#89858e;font-size:.78rem}.legal{width:min(1080px,calc(100% - 40px));margin:0 auto 112px;padding-top:42px;border-top:1px solid var(--line);display:grid;grid-template-columns:220px minmax(0,700px);gap:70px}.legal:before{content:'Luneta';position:sticky;top:112px;align-self:start;color:#99949f;font-size:.75rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.legal>h2,.legal>h3,.legal>p,.legal>ul,.legal>ol,.legal>.notice{grid-column:2}.legal h2{margin:2.7rem 0 .6rem;font-size:1.55rem;line-height:1.2;letter-spacing:-.025em}.legal h2:first-of-type{margin-top:0}.legal h3{margin:2rem 0 .5rem}.legal p,.legal li{color:#4f4b55}.legal p{margin:.65rem 0}.legal li+li{margin-top:.55rem}.legal a{color:var(--violet-dark);text-decoration:underline;text-underline-offset:3px}.notice{margin:0 0 2rem;padding:1rem 1.1rem;background:var(--soft);border:1px solid #e9e2f7;border-radius:12px;color:#423b4e!important}.support-grid{display:block;margin-top:1rem}.support-card{padding:1.15rem 0;border-bottom:1px solid var(--line)}.support-card h2{margin:0 0 .35rem;font-size:1.05rem}.support-card p{margin:0}.support-actions{margin-top:1.8rem}@media(max-width:760px){html{scroll-padding-top:90px}.site-header{height:58px;top:10px;margin-top:10px;border-radius:17px}.site-header nav{display:none}.mobile-menu{display:block}.brand img{width:32px;height:32px}.legal-hero{padding:80px 0 34px}.legal{display:block;padding-top:32px;margin-bottom:80px}.legal:before{display:none}.legal h2{font-size:1.35rem}.footer-top{display:block}.footer-links{margin-top:28px;gap:1rem 1.25rem}.footer-bottom{margin-top:32px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
-</style>
-<style is:global>
-:root {
-    color-scheme: light;
-    --page: #fbfbfd;
-    --surface: #ffffff;
-    --header: #ffffffed;
-}
-body { background: var(--page); }
-.site-header { width: min(1120px, calc(100% - 32px)); }
-.site-header { background: var(--header); }
-.mobile-menu > div { background: var(--surface); }
-.app-store { min-width: 88px; padding-inline: 14px; white-space: nowrap; }
-.language-picker { position: relative; }
-.language-picker summary { display: grid; place-items: center; min-width: 42px; height: 38px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .76rem; font-weight: 700; list-style: none; cursor: pointer; }
-.language-picker summary::-webkit-details-marker { display: none; }
-.language-picker > div { position: absolute; right: 0; top: 46px; width: 190px; max-height: min(70vh, 360px); overflow-y: auto; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #1b10201c; }
-.language-picker a { display: block; padding: 8px 10px; border-radius: 8px; font-size: .84rem; }
-.language-picker a:hover { background: var(--soft); color: var(--violet); }
-.resources-menu { position: relative; }
-.resources-menu summary { color: #55515c; list-style: none; cursor: pointer; }
-.resources-menu summary::-webkit-details-marker { display: none; }
-.resources-menu summary::after { content: ''; display: inline-block; width: .38rem; height: .38rem; margin: 0 0 .18rem .45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
-.resources-menu > div { position: absolute; left: 50%; top: 30px; width: 220px; padding: 8px; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #1b10201c; }
-.resources-menu > div a { display: block; padding: 9px 10px; border-radius: 8px; }
-.resources-menu > div a:hover, .resources-menu > div a:focus-visible { background: var(--soft); color: var(--violet); }
-.resources-menu summary:focus-visible, .language-picker summary:focus-visible, .mobile-menu summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
-.mobile-menu strong { display: block; padding: 12px 12px 3px; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
-.mobile-menu > div { max-height: calc(100vh - 90px); overflow-y: auto; }
-.footer-languages { display: flex; gap: 1rem; }
-.legal-hero { padding: 76px 0 34px; }
-.legal-hero .container { width: min(980px, calc(100% - 40px)); max-width: none; }
-.legal-hero h1 { max-width: 820px; }
-.legal-hero p { margin: 1rem 0 .8rem; }
-.legal {
-    width: min(980px, calc(100% - 40px));
-    margin: 0 auto 84px;
-    padding-top: 30px;
-    display: block;
-}
-.legal::before { display: none; }
-.legal > h2,
-.legal > h3,
-.legal > p,
-.legal > ul,
-.legal > ol,
-.legal > .notice,
-.legal > .support-grid,
-.legal > .support-actions { max-width: 760px; margin-inline: 0; }
-.legal h2 { margin-top: 2.25rem; margin-bottom: .55rem; }
-.legal h2:first-child,
-.legal .notice + h2 { margin-top: 2.35rem; }
-.legal p { margin: .5rem 0; }
-.legal ul,
-.legal ol { padding-left: 1.25rem; }
-.notice { margin-bottom: 0; }
-.support-grid { margin-top: .5rem; }
-.support-card { padding: 1rem 0; }
-.support-card h2 { margin-top: 0; }
-.support-actions { margin-top: 1.5rem; }
-footer { padding-top: 44px; padding-bottom: 24px; }
-.footer-bottom { margin-top: 34px; }
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-        --page: #111015;
-        --surface: #1b191f;
-        --header: #1b191fed;
-        --ink: #f5f2f8;
-        --muted: #aaa5b1;
-        --line: #302d35;
-        --soft: #201d28;
-        --violet: #a78bfa;
-        --violet-dark: #b7a0fb;
-    }
-    .site-header { box-shadow: 0 8px 30px #00000040; }
-    .site-header nav a, .resources-menu summary, .language, .footer-links { color: #c0bbc6; }
-    .mobile-menu > div { box-shadow: 0 16px 40px #00000055; }
-    .button.primary { color: #15101d; }
-    .status-available { color: #77c7a4; }
-    .status-exploring { color: #d2bd7a; }
-    .legal p, .legal li { color: #c5c0ca; }
-    .notice { border-color: #3a3347; color: #ded9e4 !important; }
-}
-@media (max-width: 980px) {
-    .site-header nav { display: none; }
-    .mobile-menu { display: block; }
-}
-@media (max-width: 760px) {
-    .legal-hero { padding: 58px 0 26px; }
-    .legal { padding-top: 24px; margin-bottom: 64px; }
-    .legal h2 { margin-top: 1.9rem; }
-    footer { padding-top: 36px; }
-    .footer-bottom { margin-top: 26px; }
-    .app-store { display: none; }
-}
-</style>
-<style is:global>
-.legal > .support-grid,
-.legal > .support-actions { grid-column: 2; }
-@media (max-width: 760px) {
-    .legal > .support-grid,
-    .legal > .support-actions { grid-column: auto; }
-}
+@font-face{font-family:Manrope;src:url('/assets/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url('/assets/instrument-serif.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url('/assets/instrument-serif-italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--page:#FBFAFF;--surface:#FFFFFF;--soft:#F4EEFF;--ink:#1B1B1B;--muted:#5E5869;--line:#E6E1F0;--brand:#8F47FF;--brand-ink:#672ABD;--violet:#8F47FF;--violet-dark:#672ABD;--header:color-mix(in srgb,var(--surface) 88%,transparent)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.6 Manrope,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:1rem;top:-5rem;background:var(--ink);color:var(--page);padding:.75rem 1rem;border-radius:10px;z-index:100}
+.skip:focus{top:1rem}
+.container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:14px;z-index:50;width:min(1160px,calc(100% - 32px));height:68px;margin:14px auto 0;padding:0 10px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--header);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(40,15,80,.07);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1 Manrope,sans-serif;letter-spacing:-.02em}
+.brand img{width:38px;height:38px;border-radius:11px}
+.site-header nav{display:flex;align-items:center;gap:28px;font:600 15px/1 Manrope,sans-serif;color:var(--muted)}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{color:var(--brand-ink)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.language-picker{position:relative}
+.language-picker summary{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:700 13px Manrope,sans-serif;list-style:none;cursor:pointer}
+.language-picker summary::-webkit-details-marker,.mobile-menu summary::-webkit-details-marker{display:none}
+.language-picker>div,.mobile-menu>div{position:absolute;right:0;top:52px;width:220px;max-height:min(70vh,420px);overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(27,16,32,.12)}
+.language-picker a,.mobile-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:.9rem}
+.language-picker a:hover,.mobile-menu a:hover{background:var(--soft);color:var(--brand-ink)}
+.soon{display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 14px;border-radius:14px;background:var(--ink);color:var(--page);font:700 13px/1.1 Manrope,sans-serif}
+.soon small{display:block;margin-top:2px;font-weight:500;font-size:11px;opacity:.8}
+.mobile-menu{display:none;position:relative}
+.mobile-menu summary{width:44px;height:44px;display:grid;place-content:center;gap:5px;border:1px solid var(--line);border-radius:14px;list-style:none;cursor:pointer}
+.mobile-menu summary span{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
+.mobile-menu strong{display:block;padding:12px 12px 3px;color:var(--ink);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:700 16px/1 Manrope,sans-serif;cursor:pointer}
+.button.primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(143,71,255,.28)}
+.button.primary:hover{background:#7B38DC}
+.text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 16px/1.2 Manrope,sans-serif;color:var(--brand-ink)}
+.text-link:hover{color:var(--brand)}
+em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.12em;line-height:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;color:var(--brand-ink);font:700 14px/1.2 Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}
+h1,h2,h3{font-family:Manrope,sans-serif}
+footer{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:56px 0 32px;border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;gap:40px;align-items:flex-start}
+.footer-brand img{width:38px;height:38px;border-radius:11px}
+.footer-top p{max-width:280px;margin:12px 0 0;color:var(--muted);font-size:15px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,auto);gap:56px;font-size:15px}
+.footer-cols h2{margin:0 0 12px;color:var(--ink);font:800 13px/1.2 Manrope,sans-serif}
+.footer-cols a{display:block;padding:5px 0;color:var(--muted)}
+.footer-cols a:hover,.footer-bottom a:hover{color:var(--brand-ink)}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.legal-hero{padding:80px 0 40px}
+.legal-hero h1{max-width:820px;margin:0;font-weight:700;font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.035em;line-height:1.05}
+.legal-hero p{max-width:640px;margin:16px 0 0;color:var(--muted);font-size:19px}
+.legal-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.legal-meta span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:600 14px/1.3 Manrope,sans-serif}
+.legal-layout{display:grid;grid-template-columns:270px minmax(0,720px);gap:72px;justify-content:space-between;padding:40px 0 104px;border-top:1px solid var(--line)}
+.toc{position:sticky;top:104px;align-self:start;font-size:14.5px}
+.toc h2,.hub h2{margin:0 0 12px;color:var(--ink);font:800 13px/1.2 Manrope,sans-serif}
+.toc ol{margin:0;padding:0;list-style:none;border-left:2px solid var(--line)}
+.toc a{display:block;margin-left:-2px;padding:7px 14px;border-left:2px solid transparent;color:var(--muted);line-height:1.35}
+.toc a.on{border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.toc .hub{display:flex;flex-direction:column;gap:2px;margin-top:24px}
+.toc .hub a{display:flex;align-items:center;gap:8px;margin:0;padding:6px 0;border:0;color:var(--ink);font-weight:600}
+.mtoc{display:none;margin:0 0 12px;padding:0 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.mtoc summary{display:flex;align-items:center;min-height:52px;color:var(--ink);font-weight:700;cursor:pointer}
+.mtoc ol{margin:0 0 14px;padding-left:22px}
+.mtoc a{display:block;padding:6px 0;color:var(--brand-ink)}
+.doc h2{margin:48px 0 10px;font-size:24px;line-height:1.25;letter-spacing:-.015em;scroll-margin-top:110px}
+.doc h2:first-of-type{margin-top:8px}
+.doc p,.doc li{color:color-mix(in srgb,var(--ink) 78%,var(--page));font-size:17px;line-height:1.7}
+.doc li+li{margin-top:8px}
+.doc a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
+.doc .notice{margin:0 0 12px;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:16px;background:var(--surface);color:var(--ink)!important}
+.doc .notice strong:first-child{display:block;margin-bottom:8px;color:var(--brand-ink);font-size:15px}
+.legal{width:min(1160px,calc(100% - 48px));margin:0 auto 84px;padding-top:8px}
+.legal h2,.legal h3,.legal p,.legal ul,.legal ol,.legal .notice,.legal .support-grid,.legal .support-actions,.legal .contact-form-section{max-width:760px}
+.legal h2{margin:2.25rem 0 .55rem;font-size:1.45rem;line-height:1.25;letter-spacing:-.02em}
+.legal p,.legal li{color:color-mix(in srgb,var(--ink) 78%,var(--page))}
+.legal a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
+.notice{margin:0 0 2rem;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:16px;background:var(--surface);color:var(--ink)!important}
+.support-grid{margin-top:.5rem}
+.support-card{padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.support-card h2{margin:0 0 .35rem;font-size:1.05rem}
+.support-card p{margin:0}
+.support-actions{margin-top:1.5rem}
+@media(max-width:1100px){.site-header nav,.soon{display:none}.mobile-menu{display:block}}
+@media(max-width:900px){.legal-layout{grid-template-columns:1fr;gap:0;padding-top:28px}.toc{display:none}.mtoc{display:block}.footer-top{display:block}.footer-cols{grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}}
+@media(max-width:560px){body{font-size:16px}.container{width:calc(100% - 40px)}.site-header{top:10px;width:calc(100% - 20px);height:60px;margin-top:10px}.legal-hero{padding:48px 0 28px}.legal-hero p{font-size:17px}.doc h2{font-size:21px}.footer-bottom{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0F0716;--surface:#1B1422;--soft:#241A31;--ink:#FFFFFF;--muted:#B5ACBE;--line:#34293F;--brand:#8F47FF;--brand-ink:#B98AFF;--violet:#8F47FF;--violet-dark:#B98AFF;--header:color-mix(in srgb,var(--surface) 88%,transparent)}.site-header,.language-picker>div,.mobile-menu>div{box-shadow:0 16px 40px rgba(0,0,0,.35)}.status-available{color:#99D9D2}.status-exploring{color:#FFB95C}.status-evolving{color:var(--brand-ink)}}
 </style>
