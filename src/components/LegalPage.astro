@@ -2,15 +2,16 @@
 const { eyebrow, title, intro, updated = '', updatedLabel = '', locale = 'en' } = Astro.props;
 const prefix = locale === 'en' ? '' : `/${locale}`;
 const chrome = {
-    en: { onThisPage: 'On this page', sections: '{n} sections', read: 'about {n} min read', languages: '8 languages', hub: 'Legal center', choices: 'Privacy choices', terms: 'Terms', age: 'Age guide', support: 'Support' },
-    pt: { onThisPage: 'Nesta página', sections: '{n} seções', read: 'cerca de {n} min de leitura', languages: '8 idiomas', hub: 'Central legal', choices: 'Escolhas de privacidade', terms: 'Termos', age: 'Faixa etária', support: 'Suporte' },
-    'pt-pt': { onThisPage: 'Nesta página', sections: '{n} secções', read: 'cerca de {n} min de leitura', languages: '8 idiomas', hub: 'Central legal', choices: 'Opções de Privacidade', terms: 'Termos', age: 'Adequação etária', support: 'Apoio' },
-    es: { onThisPage: 'En esta página', sections: '{n} secciones', read: 'unos {n} min de lectura', languages: '8 idiomas', hub: 'Centro legal', choices: 'Opciones de privacidad', terms: 'Términos', age: 'Edad', support: 'Soporte' },
-    'es-mx': { onThisPage: 'En esta página', sections: '{n} secciones', read: 'unos {n} min de lectura', languages: '8 idiomas', hub: 'Centro legal', choices: 'Opciones de privacidad', terms: 'Términos', age: 'Edad', support: 'Soporte' },
-    fr: { onThisPage: 'Sur cette page', sections: '{n} sections', read: 'environ {n} min de lecture', languages: '8 langues', hub: 'Centre juridique', choices: 'Options de confidentialité', terms: 'Conditions', age: 'Âge', support: 'Assistance' },
-    de: { onThisPage: 'Auf dieser Seite', sections: '{n} Abschnitte', read: 'etwa {n} Min. Lesezeit', languages: '8 Sprachen', hub: 'Rechtliches', choices: 'Datenschutzoptionen', terms: 'Bedingungen', age: 'Alter', support: 'Support' },
-    it: { onThisPage: 'In questa pagina', sections: '{n} sezioni', read: 'circa {n} min di lettura', languages: '8 lingue', hub: 'Centro legale', choices: 'Opzioni privacy', terms: 'Termini', age: 'Età', support: 'Assistenza' }
+    en: { onThisPage: 'On this page', sections: '{n} sections', read: 'about {n} min read', languages: '8 languages', hub: 'Legal center', choices: 'Privacy choices', terms: 'Terms', age: 'Age guide', support: 'Support', updated: 'Last updated' },
+    pt: { onThisPage: 'Nesta página', sections: '{n} seções', read: 'cerca de {n} min de leitura', languages: '8 idiomas', hub: 'Central legal', choices: 'Escolhas de privacidade', terms: 'Termos', age: 'Faixa etária', support: 'Suporte', updated: 'Última atualização' },
+    'pt-pt': { onThisPage: 'Nesta página', sections: '{n} secções', read: 'cerca de {n} min de leitura', languages: '8 idiomas', hub: 'Central legal', choices: 'Opções de Privacidade', terms: 'Termos', age: 'Adequação etária', support: 'Apoio', updated: 'Última atualização' },
+    es: { onThisPage: 'En esta página', sections: '{n} secciones', read: 'unos {n} min de lectura', languages: '8 idiomas', hub: 'Centro legal', choices: 'Opciones de privacidad', terms: 'Términos', age: 'Edad', support: 'Soporte', updated: 'Última actualización' },
+    'es-mx': { onThisPage: 'En esta página', sections: '{n} secciones', read: 'unos {n} min de lectura', languages: '8 idiomas', hub: 'Centro legal', choices: 'Opciones de privacidad', terms: 'Términos', age: 'Edad', support: 'Soporte', updated: 'Última actualización' },
+    fr: { onThisPage: 'Sur cette page', sections: '{n} sections', read: 'environ {n} min de lecture', languages: '8 langues', hub: 'Centre juridique', choices: 'Options de confidentialité', terms: 'Conditions', age: 'Âge', support: 'Assistance', updated: 'Dernière mise à jour' },
+    de: { onThisPage: 'Auf dieser Seite', sections: '{n} Abschnitte', read: 'etwa {n} Min. Lesezeit', languages: '8 Sprachen', hub: 'Rechtliches', choices: 'Datenschutzoptionen', terms: 'Bedingungen', age: 'Alter', support: 'Support', updated: 'Zuletzt aktualisiert' },
+    it: { onThisPage: 'In questa pagina', sections: '{n} sezioni', read: 'circa {n} min di lettura', languages: '8 lingue', hub: 'Centro legale', choices: 'Opzioni privacy', terms: 'Termini', age: 'Età', support: 'Assistenza', updated: 'Ultimo aggiornamento' }
 }[locale];
+const dateLabel = updatedLabel || chrome.updated;
 const href = (path) => `${prefix}/${path}`;
 ---
 <section class="legal-hero">
@@ -21,7 +22,7 @@ const href = (path) => `${prefix}/${path}`;
         <div class="legal-meta">
             {updated && <span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.4"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
-                {updatedLabel}: {updated}
+                {dateLabel}: {updated}
             </span>}
             <span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
