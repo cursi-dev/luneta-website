@@ -45,8 +45,8 @@ const current = (path) => pagePath === path ? 'page' : undefined;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FBFAFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0716" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-    <link rel="shortcut icon" type="image/png" href="/assets/app-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-light.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-dark.png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/app-icon.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(localizedPath('en'), Astro.site)} />
