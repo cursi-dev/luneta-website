@@ -1,0 +1,13 @@
+# Changelog
+
+Versões até a v1.5.5 estão registradas como releases do GitHub. O campo `package.json` permanece histórico e não define a versão publicada do site.
+
+## 1.6.0
+
+Redesenho visual do site para acompanhar a identidade do app Luneta.
+
+- Roxo da marca `#8F47FF`, texto roxo com contraste AA e tipografia Manrope, com Instrument Serif itálico em uma palavra dos títulos da página inicial.
+- Hero com o mascote, a tela Hoje atual e o selo não clicável “em breve na App Store”, no lugar do botão que apontava para a home.
+- Selos de confiança, cards de “Como funciona” e de privacidade, rodapé em colunas e rótulos laterais com contraste AA.
+- Política de privacidade com sumário, índice fixo no desktop, índice recolhível no mobile e linha de metadados. O texto jurídico permanece o mesmo.
+- Textos novos localizados em inglês, português do Brasil, português de Portugal, espanhol da Espanha, espanhol do México, francês, alemão e italiano.
