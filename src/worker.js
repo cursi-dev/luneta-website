@@ -95,5 +95,15 @@ function escapeHtml(value) {
 }
 
 function json(body, status = 200, headers = {}) {
-    return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+    return Response.json(body, {
+        status,
+        headers: {
+            ...headers,
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'X-Frame-Options': 'DENY',
+            'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            'Referrer-Policy': 'no-referrer',
+        }
+    });
 }

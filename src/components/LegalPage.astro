@@ -55,7 +55,7 @@ const href = (path) => `${prefix}/${path}`;
         <slot />
     </article>
 </div>
-<script is:inline>
+<script>
 (() => {
     const doc = document.querySelector('article.doc');
     if (!doc) return;

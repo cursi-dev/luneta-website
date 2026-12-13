@@ -2,6 +2,11 @@
 
 As versões do site são registradas como releases do GitHub. O campo `package.json` permanece histórico e não define a versão publicada do site.
 
+## 1.6.2
+
+- O site restringe a incorporação das páginas em outros domínios e mantém os scripts do formulário de contato e da navegação em arquivos locais.
+- Atualização de manutenção no processamento de imagens SVG.
+
 ## 1.6.1
 
 - O favicon usa as variantes clara e escura do AppIcon do Luneta, com cantos transparentes e arredondados. O navegador escolhe a variante conforme a preferência de aparência.
