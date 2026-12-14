@@ -1,6 +1,10 @@
 # Luneta Website
 
-Website institucional, editorial, de suporte e de transparência do [Luneta](https://helloluneta.app). O projeto usa Astro para gerar páginas estáticas e um Cloudflare Worker para servir os assets e processar o formulário de contato.
+O Luneta ajuda crianças a dar nome às emoções e conversar em família. Este repositório mantém o website institucional, editorial, de suporte e de transparência do [Luneta](https://helloluneta.app). O projeto usa Astro para gerar páginas estáticas e um Cloudflare Worker para servir os assets e processar o formulário de contato.
+
+O app é da [cursi.](https://cursi.dev/), estúdio independente fundado por [Patrick Fonseca](https://github.com/patrickfcf), proprietário e desenvolvedor do app.
+
+[Site](https://helloluneta.app/pt/) · [Marca](https://helloluneta.app/pt/brand) · [Suporte](https://helloluneta.app/pt/support) · [Privacidade](https://helloluneta.app/pt/privacy) · [Termos](https://helloluneta.app/pt/terms) · [Licença](LICENSE)
 
 [![Website status](https://img.shields.io/website?url=https%3A%2F%2Fhelloluneta.app&style=flat-square&logo=cloudflare&logoColor=white&label=website)](https://helloluneta.app)
 [![License: Proprietary](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](LICENSE)
@@ -174,3 +178,7 @@ Não divulgue vulnerabilidades, credenciais ou mensagens de suporte em issues ou
 ## Licença
 
 Este é um software proprietário. Copyright © 2026 Patrick Fonseca. Todos os direitos são reservados; o acesso ao repositório não concede permissão para usar, copiar, modificar ou distribuir o software. Consulte [`LICENSE`](LICENSE).
+
+## Arquivos da marca
+
+A fonte é o diretório `docs/kit` do projeto principal do Luneta. Copie a pasta completa para `public/brand/kit` e compare os hashes SHA-256 com a fonte. Confira as versões localizadas ao substituir o kit. As duas assinaturas em `public/studio` são cópias exatas dos SVGs `cursi-wordmark-light` e `cursi-wordmark-dark` de `public/brand` do estúdio (v1.6.0). Atualize o par em conjunto.

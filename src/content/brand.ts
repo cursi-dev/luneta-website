@@ -1,0 +1,298 @@
+export const brandCopy = {
+  pt: {
+    brand: "Marca",
+    download: "Baixar kit",
+    logo: "Logotipo",
+    light: "Fundo claro",
+    dark: "Fundo escuro",
+    mono: "Preto",
+    white: "Branco",
+    icon: "Ícone",
+    avatar: "Avatar",
+    colors: "Cores",
+    copy: "Copiar",
+    copied: "Copiado",
+    manual: "Selecione o código para copiar",
+    type: "Tipografia",
+    uses: "A marca em uso",
+    yes: "Use",
+    no: "Evite",
+    terms: "Uso da marca",
+    contact: "Contato",
+    learn: "Conheça a cursi.",
+    sizes: "Tamanhos e margens",
+    header: "Cabeçalho",
+    credit: "Assinatura",
+    intro:
+      "Uma luneta para olhar para dentro. O violeta une o ícone ao nome. Em 16 px, reconhecemos a silhueta. Em 32 px, aparecem os dois olhos.",
+    fonts:
+      "Manrope dá forma ao nome e aos textos. Instrument Serif em itálico destaca uma palavra de cada vez. SIL OFL 1.1.",
+    spacing:
+      "Reserve metade da altura do nome em cada lado e um quarto da largura do ícone ao redor dele. Use o nome a partir de 104 px de largura, o avatar a partir de 32 px e o favicon a partir de 16 px.",
+    policy:
+      "Ao citar o app da cursi. em reportagens e resenhas, use os arquivos oficiais. Preserve cores e proporções. Evite filtros, distorções ou qualquer sugestão de parceria ou endosso. Para outros usos, peça autorização.",
+    studio:
+      "A cursi. criou o Luneta para ajudar crianças a dar nome ao que sentem e abrir espaço para conversas em família. Somos um estúdio independente que desenvolve apps para o dia a dia.",
+    owner:
+      "O Luneta é um app da cursi., estúdio independente de Patrick Fonseca, proprietário e desenvolvedor do app.",
+  },
+  "pt-pt": {
+    brand: "Marca",
+    download: "Descarregar kit",
+    logo: "Logótipo",
+    light: "Fundo claro",
+    dark: "Fundo escuro",
+    mono: "Preto",
+    white: "Branco",
+    icon: "Ícone",
+    avatar: "Avatar",
+    colors: "Cores",
+    copy: "Copiar",
+    copied: "Copiado",
+    manual: "Selecione o código para copiar",
+    type: "Tipografia",
+    uses: "A marca em contexto",
+    yes: "Use",
+    no: "Evite",
+    terms: "Utilização da marca",
+    contact: "Contacto",
+    learn: "Conheça a cursi.",
+    sizes: "Dimensões e margens",
+    header: "Cabeçalho",
+    credit: "Assinatura",
+    intro:
+      "Uma luneta para olhar para dentro. O violeta liga o ícone ao nome. A silhueta reconhece-se a 16 px e os dois olhos distinguem-se a 32 px.",
+    fonts:
+      "Manrope dá forma ao nome e ao texto. Instrument Serif em itálico realça uma palavra de cada vez. SIL OFL 1.1.",
+    spacing:
+      "Deixe à volta do nome uma margem de metade da sua altura e à volta do ícone um quarto da sua largura. Use o nome a partir de 104 px de largura, o avatar a partir de 32 px e o favicon a partir de 16 px.",
+    policy:
+      "Em artigos e críticas sobre a aplicação da cursi., utilize os ficheiros oficiais. Preserve as cores e proporções. Evite filtros, deformações e sugestões de parceria ou apoio. Para outras utilizações, solicite autorização.",
+    studio:
+      "A cursi. criou o Luneta para ajudar as crianças a dar nome ao que sentem e abrir espaço para conversas em família. Somos um estúdio independente que desenvolve aplicações para o dia a dia.",
+    owner:
+      "O Luneta é uma aplicação da cursi., o estúdio independente de Patrick Fonseca, proprietário e programador da aplicação.",
+  },
+  en: {
+    brand: "Brand",
+    download: "Download kit",
+    logo: "Wordmark",
+    light: "Light background",
+    dark: "Dark background",
+    mono: "Black",
+    white: "White",
+    icon: "Icon",
+    avatar: "Avatar",
+    colors: "Colors",
+    copy: "Copy",
+    copied: "Copied",
+    manual: "Select the code to copy it",
+    type: "Typography",
+    uses: "Brand in use",
+    yes: "Use",
+    no: "Avoid",
+    terms: "Brand use",
+    contact: "Contact",
+    learn: "Meet cursi.",
+    sizes: "Size and clear space",
+    header: "Header",
+    credit: "Signature",
+    intro:
+      "A telescope for looking inward. Violet connects the icon to the name. At 16 px the silhouette stands out. At 32 px you can see both eyes.",
+    fonts:
+      "Manrope shapes the name and body text. Instrument Serif Italic brings emphasis to a single word. SIL OFL 1.1.",
+    spacing:
+      "Leave half the name’s height around the wordmark and a quarter of the icon’s width around the icon. Use the name at 104 px wide or more, avatars at 32 px and favicons at 16 px or larger.",
+    policy:
+      "Use these files in editorial coverage and reviews of the app by cursi. Keep the original colors and proportions. Avoid filters, stretching and any suggestion of affiliation or endorsement. Ask permission for other uses.",
+    studio:
+      "At cursi. we made Luneta to help children name their feelings and make room for family conversations. We are an independent studio building apps for everyday life.",
+    owner:
+      "Luneta is an app by cursi., the independent studio of Patrick Fonseca, the app’s owner and developer.",
+  },
+  es: {
+    brand: "Marca",
+    download: "Descargar kit",
+    logo: "Logotipo",
+    light: "Fondo claro",
+    dark: "Fondo oscuro",
+    mono: "Negro",
+    white: "Blanco",
+    icon: "Icono",
+    avatar: "Avatar",
+    colors: "Colores",
+    copy: "Copiar",
+    copied: "Copiado",
+    manual: "Selecciona el código para copiarlo",
+    type: "Tipografía",
+    uses: "La marca en uso",
+    yes: "Usa",
+    no: "Evita",
+    terms: "Uso de la marca",
+    contact: "Contacto",
+    learn: "Conoce a cursi.",
+    sizes: "Tamaños y márgenes",
+    header: "Cabecera",
+    credit: "Firma",
+    intro:
+      "Un telescopio para mirar hacia dentro. El violeta une el icono y el nombre. A 16 px se reconoce la silueta. A 32 px se ven los dos ojos.",
+    fonts:
+      "Manrope da forma al nombre y al texto. Instrument Serif en cursiva destaca una palabra cada vez. SIL OFL 1.1.",
+    spacing:
+      "Deja alrededor del nombre la mitad de su altura y alrededor del icono un cuarto de su ancho. Usa el nombre a partir de 104 px de ancho, el avatar a partir de 32 px y el favicon a partir de 16 px.",
+    policy:
+      "En artículos y reseñas sobre la aplicación de cursi., utiliza los archivos oficiales. Respeta los colores y las proporciones. Evita filtros y deformaciones. No sugieras una colaboración ni un respaldo. Para otros usos, pide permiso.",
+    studio:
+      "En cursi. creamos Luneta para ayudar a los niños a poner nombre a lo que sienten y conversar en familia. Somos un estudio independiente que desarrolla aplicaciones para el día a día.",
+    owner:
+      "Luneta es una aplicación de cursi., el estudio independiente de Patrick Fonseca, propietario y desarrollador de la aplicación.",
+  },
+  "es-mx": {
+    brand: "Marca",
+    download: "Descargar kit",
+    logo: "Logotipo",
+    light: "Fondo claro",
+    dark: "Fondo oscuro",
+    mono: "Negro",
+    white: "Blanco",
+    icon: "Ícono",
+    avatar: "Avatar",
+    colors: "Colores",
+    copy: "Copiar",
+    copied: "Copiado",
+    manual: "Selecciona el código para copiarlo",
+    type: "Tipografía",
+    uses: "La marca en contexto",
+    yes: "Usa",
+    no: "Evita",
+    terms: "Uso de la marca",
+    contact: "Contacto",
+    learn: "Conoce a cursi.",
+    sizes: "Tamaños y márgenes",
+    header: "Encabezado",
+    credit: "Firma",
+    intro:
+      "Un telescopio para mirar hacia adentro. El violeta conecta el ícono con el nombre. A 16 px se distingue la silueta y a 32 px se ven los dos ojos.",
+    fonts:
+      "Usamos Manrope para el nombre y los textos. Instrument Serif en cursiva resalta una palabra a la vez. SIL OFL 1.1.",
+    spacing:
+      "Deja un margen de media altura alrededor del nombre y de un cuarto del ancho alrededor del ícono. El nombre requiere al menos 104 px de ancho, el avatar 32 px y el favicon 16 px.",
+    policy:
+      "Usa los archivos oficiales en notas y reseñas sobre la app de cursi. Conserva los colores y las proporciones. Evita filtros y distorsiones. No sugieras una alianza o un respaldo. Solicita autorización para otros usos.",
+    studio:
+      "En cursi. creamos Luneta para ayudar a niñas y niños a nombrar lo que sienten y abrir un espacio para platicar en familia. Somos un estudio independiente que desarrolla apps para el día a día.",
+    owner:
+      "Luneta es una app de cursi., el estudio independiente de Patrick Fonseca, propietario y desarrollador de la app.",
+  },
+  fr: {
+    brand: "Marque",
+    download: "Télécharger le kit",
+    logo: "Logotype",
+    light: "Fond clair",
+    dark: "Fond sombre",
+    mono: "Noir",
+    white: "Blanc",
+    icon: "Icône",
+    avatar: "Avatar",
+    colors: "Couleurs",
+    copy: "Copier",
+    copied: "Copié",
+    manual: "Sélectionnez le code pour le copier",
+    type: "Typographie",
+    uses: "La marque en situation",
+    yes: "À privilégier",
+    no: "À éviter",
+    terms: "Usage de la marque",
+    contact: "Contact",
+    learn: "Découvrir cursi.",
+    sizes: "Dimensions et marges",
+    header: "En-tête",
+    credit: "Signature",
+    intro:
+      "Une lunette pour regarder en soi. Le violet relie l’icône au nom. À 16 px, on reconnaît la silhouette. À 32 px, on distingue les deux yeux.",
+    fonts:
+      "Manrope dessine le nom et le texte courant. Instrument Serif en italique met en relief un mot à la fois. SIL OFL 1.1.",
+    spacing:
+      "Autour du nom, laissez la moitié de sa hauteur. Autour de l’icône, laissez le quart de sa largeur. Prévoyez au moins 104 px pour le nom, 32 px pour l’avatar et 16 px pour le favicon.",
+    policy:
+      "Pour présenter l’application de cursi. dans un article ou une critique, utilisez les fichiers officiels. Respectez les couleurs et les proportions. Évitez les filtres et déformations. Ne suggérez aucun partenariat ni soutien. Demandez une autorisation pour tout autre usage.",
+    studio:
+      "Chez cursi., nous avons créé Luneta pour aider les enfants à nommer leurs émotions et à en parler en famille. Notre studio indépendant conçoit des applications pour le quotidien.",
+    owner:
+      "Luneta est une application de cursi., le studio indépendant de Patrick Fonseca, propriétaire et développeur de l’application.",
+  },
+  de: {
+    brand: "Marke",
+    download: "Paket laden",
+    logo: "Wortmarke",
+    light: "Heller Hintergrund",
+    dark: "Dunkler Hintergrund",
+    mono: "Schwarz",
+    white: "Weiß",
+    icon: "Symbol",
+    avatar: "Profilbild",
+    colors: "Farben",
+    copy: "Kopieren",
+    copied: "Kopiert",
+    manual: "Code zum Kopieren auswählen",
+    type: "Typografie",
+    uses: "Die Marke im Einsatz",
+    yes: "Richtig",
+    no: "Vermeiden",
+    terms: "Markennutzung",
+    contact: "Kontakt",
+    learn: "cursi. kennenlernen",
+    sizes: "Größe und Schutzraum",
+    header: "Kopfzeile",
+    credit: "Signatur",
+    intro:
+      "Ein Fernrohr für den Blick nach innen. Violett verbindet Symbol und Namen. Bei 16 px erkennt man die Silhouette, bei 32 px beide Augen.",
+    fonts:
+      "Manrope prägt den Namen und den Fließtext. Instrument Serif Italic hebt einzelne Wörter hervor. SIL OFL 1.1.",
+    spacing:
+      "Rund um den Namen bleibt eine halbe Schrifthöhe frei, rund um das Symbol ein Viertel seiner Breite. Mindestbreiten sind 104 px für die Wortmarke, 32 px für das Profilbild und 16 px für das Favicon.",
+    policy:
+      "Verwenden Sie die offiziellen Dateien für Artikel und Rezensionen über die App von cursi. Behalten Sie Farben und Proportionen bei. Verzichten Sie auf Filter und Verzerrungen. Erwecken Sie keinen Eindruck einer Partnerschaft oder Empfehlung. Für andere Zwecke bitten Sie um Erlaubnis.",
+    studio:
+      "Wir bei cursi. haben Luneta entwickelt, damit Kinder ihre Gefühle benennen und in der Familie darüber sprechen können. Als unabhängiges Studio entwickeln wir Apps für den Alltag.",
+    owner:
+      "Luneta ist eine App von cursi., dem unabhängigen Studio von Patrick Fonseca. Er ist Eigentümer und Entwickler der App.",
+  },
+  it: {
+    brand: "Marchio",
+    download: "Scarica il kit",
+    logo: "Logotipo",
+    light: "Sfondo chiaro",
+    dark: "Sfondo scuro",
+    mono: "Nero",
+    white: "Bianco",
+    icon: "Icona",
+    avatar: "Avatar",
+    colors: "Colori",
+    copy: "Copia",
+    copied: "Copiato",
+    manual: "Seleziona il codice per copiarlo",
+    type: "Tipografia",
+    uses: "Il marchio in uso",
+    yes: "Da usare",
+    no: "Da evitare",
+    terms: "Uso del marchio",
+    contact: "Contatti",
+    learn: "Scopri cursi.",
+    sizes: "Dimensioni e margini",
+    header: "Intestazione",
+    credit: "Firma",
+    intro:
+      "Un cannocchiale per guardarsi dentro. Il viola lega l’icona al nome. A 16 px si riconosce la sagoma, a 32 px si distinguono entrambi gli occhi.",
+    fonts:
+      "Manrope dà forma al nome e ai testi. Instrument Serif in corsivo mette in risalto una parola alla volta. SIL OFL 1.1.",
+    spacing:
+      "Lascia intorno al nome metà della sua altezza e intorno all’icona un quarto della sua larghezza. Larghezze minime di 104 px per il nome, 32 px per l’avatar e 16 px per la favicon.",
+    policy:
+      "Per articoli e recensioni sull’app di cursi. usa i file ufficiali. Conserva colori e proporzioni. Evita filtri e deformazioni. Non suggerire collaborazioni o approvazioni. Per altri usi chiedi il permesso.",
+    studio:
+      "Noi di cursi. abbiamo creato Luneta per aiutare i bambini a dare un nome a ciò che provano e a parlarne in famiglia. Siamo uno studio indipendente che sviluppa app per la vita quotidiana.",
+    owner:
+      "Luneta è un’app di cursi., lo studio indipendente di Patrick Fonseca, proprietario e sviluppatore dell’app.",
+  },
+} as const;

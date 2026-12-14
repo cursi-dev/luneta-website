@@ -1,0 +1,10 @@
+---
+import BrandGuide from "../../components/BrandGuide.astro";
+import { brandCopy } from "../../content/brand";
+export function getStaticPaths() {
+  return Object.keys(brandCopy).map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as keyof typeof brandCopy;
+---
+
+<BrandGuide locale={locale} />
