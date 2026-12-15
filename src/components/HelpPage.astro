@@ -8,24 +8,26 @@ const { locale, page } = Astro.props;
 const copy = help[locale];
 const home = locale === 'en' ? '/' : `/${locale}/`;
 const support = page === 'support';
+const contact = page === 'contact';
 const deletion = page === 'delete-account';
 const title = support ? copy.title : deletion ? copy.remove : copy.contact;
-const introduction = deletion ? copy.steps : copy.intro;
-const recipient = `mailto:${supportEmail}?subject=${encodeURIComponent((deletion ? copy.remove : copy.support) + ' · Luneta')}`;
+const introduction = deletion ? copy.steps : contact ? copy.teamNote : copy.intro;
+const email = contact ? teamEmail : supportEmail;
+const subject = deletion ? copy.remove : contact ? copy.contact : copy.support;
+const recipient = `mailto:${email}?subject=${encodeURIComponent(subject + ' · Luneta')}`;
 ---
-<BaseLayout lang={copy.lang} pagePath={page} title={`${title} — Luneta`} description={page === 'contact' ? `${copy.intro} ${copy.teamNote}` : introduction}>
+<BaseLayout lang={copy.lang} pagePath={page} title={`${title} — Luneta`} description={introduction}>
     <section class="legal-hero">
         <div class="container">
             <p class="eyebrow">{support || deletion ? copy.support : 'Luneta'}</p>
             <h1>{title}</h1>
-            {page === 'contact' && <h2>{copy.support}</h2>}
             <p>{introduction}</p>
             {deletion && <p>{copy.access}</p>}
             <div class="support-actions">
-                <a class="button primary" href={recipient}>{copy.action}</a>
+                <a class="button primary" href={recipient}>{contact ? copy.teamAction : copy.action}</a>
                 <div class="inbox">
-                    <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
-                    <button type="button" data-copy-email={supportEmail} data-success={copy.copied} data-error={copy.manual} hidden>
+                    <a href={`mailto:${email}`}>{email}</a>
+                    <button type="button" data-copy-email={email} data-success={copy.copied} data-error={copy.manual} hidden>
                         {copy.copy}
                     </button>
                 </div>
@@ -46,7 +48,14 @@ const recipient = `mailto:${supportEmail}?subject=${encodeURIComponent((deletion
                 ))}
             </section>
         )}
-        {!deletion && (
+        {contact && (
+            <section class="team">
+                <h2>{copy.support}</h2>
+                <p>{copy.intro}</p>
+                <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+            </section>
+        )}
+        {support && (
             <section class="team">
                 <h2>{copy.team}</h2>
                 <p>{copy.teamNote}</p>
@@ -86,8 +95,7 @@ const recipient = `mailto:${supportEmail}?subject=${encodeURIComponent((deletion
     .inbox button[hidden] { display: none; }
     .copy-status { display: block; min-height: 24px; margin-top: 6px; font-size: 15px; color: var(--muted); }
     .help-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px clamp(44px, 8vw, 120px); padding: 0 0 72px; }
-    .legal-hero h2 { margin: 32px 0 0; }
-    .legal-hero h2, .help-body h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.02em; }
+    .help-body h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.02em; }
     .help-body h2 { margin: 0 0 16px; }
     .help-body p { margin: 0 0 12px; color: var(--muted); }
     .questions details { border-bottom: 1px solid var(--line); }
