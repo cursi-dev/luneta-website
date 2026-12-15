@@ -1,0 +1,14 @@
+---
+import HelpPage from '../components/HelpPage.astro';
+import { help } from '../content/help.js';
+
+export function getStaticPaths() {
+    return ['', ...Object.keys(help)].flatMap((prefix) =>
+        ['contact', 'delete-account'].map((page) => ({
+            params: { contactPath: prefix ? `${prefix}/${page}` : page },
+            props: { locale: prefix || 'en', page }
+        }))
+    );
+}
+---
+<HelpPage {...Astro.props} />

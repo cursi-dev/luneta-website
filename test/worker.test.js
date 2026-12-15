@@ -45,7 +45,11 @@ test('sends verified messages through Resend', async (context) => {
         assert.equal(url, 'https://api.resend.com/emails');
         assert.equal(options.headers.Authorization, 'Bearer test-resend-key');
         const email = JSON.parse(options.body);
+        assert.equal(email.from, 'Luneta Support <support@helloluneta.app>');
+        assert.deepEqual(email.to, ['support@helloluneta.app']);
         assert.equal(email.reply_to, validBody.email);
+        assert.ok(email.html.includes(validBody.message));
+        assert.ok(email.text.includes(validBody.message));
         return Response.json({ id: 'email-id' });
     });
     const response = await handleContact(request(), env);

@@ -1,3 +1,5 @@
+import { supportEmail } from './contacts.js';
+
 // Reviewed against the current Luneta implementation; see docs/privacy.md.
 export const privacyUpdates = {
   "en": {
@@ -21,13 +23,13 @@ export const privacyUpdates = {
       ],
       [
         "Subscription retention and privacy requests",
-        "Deleting the Luneta account or signing out is not a request to cancel an App Store subscription or to erase Apple and RevenueCat purchase records. Purchase records may remain as needed for subscription management, restoration and legal obligations. For access or deletion requests concerning associated purchase data, contact support@helloluneta.app; we may verify identity and coordinate with the relevant provider. These providers may process data internationally under applicable contractual and legal safeguards."
+        `Deleting the Luneta account or signing out is not a request to cancel an App Store subscription or to erase Apple and RevenueCat purchase records. Purchase records may remain as needed for subscription management, restoration and legal obligations. For access or deletion requests concerning associated purchase data, contact ${supportEmail}; we may verify identity and coordinate with the relevant provider. These providers may process data internationally under applicable contractual and legal safeguards.`
       ]
     ],
     "choices": [
       [
         "Subscriptions and purchase data",
-        "Manage or cancel your subscription in Apple’s subscription settings. Use Restore Purchases in Luneta to recover eligible access. Deleting the app or Luneta account does not cancel the subscription. For access or deletion requests involving RevenueCat purchase history or the linked account identifier, contact support@helloluneta.app. Turning off Firebase Analytics does not stop subscription processing."
+        `Manage or cancel your subscription in Apple’s subscription settings. Use Restore Purchases in Luneta to recover eligible access. Deleting the app or Luneta account does not cancel the subscription. For access or deletion requests involving RevenueCat purchase history or the linked account identifier, contact ${supportEmail}. Turning off Firebase Analytics does not stop subscription processing.`
       ],
       [
         "Guided Family Reflection",
@@ -56,13 +58,13 @@ export const privacyUpdates = {
       ],
       [
         "Retenção de assinaturas e solicitações de privacidade",
-        "Excluir a conta Luneta ou sair dela não equivale a cancelar uma assinatura da App Store nem a solicitar a exclusão dos registros de compra da Apple e do RevenueCat. Esses registros podem permanecer conforme necessário para gerenciar assinaturas, restaurar compras e cumprir obrigações legais. Para solicitar acesso ou exclusão de dados de compra associados, escreva para support@helloluneta.app; podemos verificar sua identidade e coordenar a solicitação com o fornecedor responsável. Esses fornecedores podem tratar dados internacionalmente sob as proteções contratuais e legais aplicáveis."
+        `Excluir a conta Luneta ou sair dela não equivale a cancelar uma assinatura da App Store nem a solicitar a exclusão dos registros de compra da Apple e do RevenueCat. Esses registros podem permanecer conforme necessário para gerenciar assinaturas, restaurar compras e cumprir obrigações legais. Para solicitar acesso ou exclusão de dados de compra associados, escreva para ${supportEmail}; podemos verificar sua identidade e coordenar a solicitação com o fornecedor responsável. Esses fornecedores podem tratar dados internacionalmente sob as proteções contratuais e legais aplicáveis.`
       ]
     ],
     "choices": [
       [
         "Assinaturas e dados de compra",
-        "Gerencie ou cancele sua assinatura nos ajustes de assinaturas da Apple. Use Restaurar Compras no Luneta para recuperar acessos elegíveis. Excluir o app ou a conta Luneta não cancela a assinatura. Para solicitar acesso ou exclusão do histórico de compras no RevenueCat ou do identificador de conta vinculado, escreva para support@helloluneta.app. Desativar Firebase Analytics não interrompe o tratamento de assinaturas."
+        `Gerencie ou cancele sua assinatura nos ajustes de assinaturas da Apple. Use Restaurar Compras no Luneta para recuperar acessos elegíveis. Excluir o app ou a conta Luneta não cancela a assinatura. Para solicitar acesso ou exclusão do histórico de compras no RevenueCat ou do identificador de conta vinculado, escreva para ${supportEmail}. Desativar Firebase Analytics não interrompe o tratamento de assinaturas.`
       ],
       [
         "Reflexão Guiada em Família",
@@ -91,13 +93,13 @@ export const privacyUpdates = {
       ],
       [
         "Conservação de subscrições e pedidos de privacidade",
-        "Eliminar a conta Luneta ou terminar sessão não equivale a cancelar uma subscrição da App Store nem a pedir a eliminação dos registos de compra da Apple e do RevenueCat. Estes registos podem permanecer conforme necessário para gerir subscrições, restaurar compras e cumprir obrigações legais. Para pedir acesso ou eliminação de dados de compra associados, escreva para support@helloluneta.app; podemos verificar a sua identidade e coordenar o pedido com o fornecedor responsável. Estes fornecedores podem tratar dados internacionalmente sob as proteções contratuais e legais aplicáveis."
+        `Eliminar a conta Luneta ou terminar sessão não equivale a cancelar uma subscrição da App Store nem a pedir a eliminação dos registos de compra da Apple e do RevenueCat. Estes registos podem permanecer conforme necessário para gerir subscrições, restaurar compras e cumprir obrigações legais. Para pedir acesso ou eliminação de dados de compra associados, escreva para ${supportEmail}; podemos verificar a sua identidade e coordenar o pedido com o fornecedor responsável. Estes fornecedores podem tratar dados internacionalmente sob as proteções contratuais e legais aplicáveis.`
       ]
     ],
     "choices": [
       [
         "Subscrições e dados de compra",
-        "Faça a gestão ou cancele a sua subscrição nas definições de subscrições da Apple. Utilize Restaurar Compras no Luneta para recuperar acessos elegíveis. Eliminar a aplicação ou a conta Luneta não cancela a subscrição. Para pedir acesso ou eliminação do histórico de compras no RevenueCat ou do identificador de conta associado, escreva para support@helloluneta.app. Desativar o Firebase Analytics não interrompe o tratamento de subscrições."
+        `Faça a gestão ou cancele a sua subscrição nas definições de subscrições da Apple. Utilize Restaurar Compras no Luneta para recuperar acessos elegíveis. Eliminar a aplicação ou a conta Luneta não cancela a subscrição. Para pedir acesso ou eliminação do histórico de compras no RevenueCat ou do identificador de conta associado, escreva para ${supportEmail}. Desativar o Firebase Analytics não interrompe o tratamento de subscrições.`
       ],
       [
         "Reflexão Guiada em Família",
@@ -126,13 +128,13 @@ export const privacyUpdates = {
       ],
       [
         "Conservación de suscripciones y solicitudes de privacidad",
-        "Eliminar la cuenta Luneta o cerrar sesión no equivale a cancelar una suscripción de App Store ni a solicitar la eliminación de registros de compra de Apple y RevenueCat. Estos registros pueden conservarse según sea necesario para gestionar suscripciones, restaurar compras y cumplir obligaciones legales. Para solicitar acceso o eliminación de datos de compra asociados, escribe a support@helloluneta.app; podemos verificar tu identidad y coordinar la solicitud con el proveedor correspondiente. Estos proveedores pueden tratar datos internacionalmente con las protecciones contractuales y legales aplicables."
+        `Eliminar la cuenta Luneta o cerrar sesión no equivale a cancelar una suscripción de App Store ni a solicitar la eliminación de registros de compra de Apple y RevenueCat. Estos registros pueden conservarse según sea necesario para gestionar suscripciones, restaurar compras y cumplir obligaciones legales. Para solicitar acceso o eliminación de datos de compra asociados, escribe a ${supportEmail}; podemos verificar tu identidad y coordinar la solicitud con el proveedor correspondiente. Estos proveedores pueden tratar datos internacionalmente con las protecciones contractuales y legales aplicables.`
       ]
     ],
     "choices": [
       [
         "Suscripciones y datos de compra",
-        "Gestiona o cancela tu suscripción en los ajustes de suscripciones de Apple. Utiliza Restaurar compras en Luneta para recuperar accesos elegibles. Eliminar la app o la cuenta Luneta no cancela la suscripción. Para solicitar acceso o eliminación del historial de compras en RevenueCat o del identificador de cuenta vinculado, escribe a support@helloluneta.app. Desactivar Firebase Analytics no detiene el tratamiento de suscripciones."
+        `Gestiona o cancela tu suscripción en los ajustes de suscripciones de Apple. Utiliza Restaurar compras en Luneta para recuperar accesos elegibles. Eliminar la app o la cuenta Luneta no cancela la suscripción. Para solicitar acceso o eliminación del historial de compras en RevenueCat o del identificador de cuenta vinculado, escribe a ${supportEmail}. Desactivar Firebase Analytics no detiene el tratamiento de suscripciones.`
       ],
       [
         "Reflexión Guiada en Familia",
@@ -161,13 +163,13 @@ export const privacyUpdates = {
       ],
       [
         "Conservation des abonnements et demandes de confidentialité",
-        "Supprimer le compte Luneta ou se déconnecter ne revient pas à résilier un abonnement App Store ni à demander l’effacement des achats chez Apple et RevenueCat. Ces données peuvent être conservées pour la gestion des abonnements, la restauration et les obligations légales. Pour demander l’accès ou l’effacement des données d’achat associées, contactez support@helloluneta.app ; nous pouvons vérifier votre identité et coordonner la demande avec le prestataire concerné. Ces prestataires peuvent traiter les données à l’international avec les garanties contractuelles et légales applicables."
+        `Supprimer le compte Luneta ou se déconnecter ne revient pas à résilier un abonnement App Store ni à demander l’effacement des achats chez Apple et RevenueCat. Ces données peuvent être conservées pour la gestion des abonnements, la restauration et les obligations légales. Pour demander l’accès ou l’effacement des données d’achat associées, contactez ${supportEmail} ; nous pouvons vérifier votre identité et coordonner la demande avec le prestataire concerné. Ces prestataires peuvent traiter les données à l’international avec les garanties contractuelles et légales applicables.`
       ]
     ],
     "choices": [
       [
         "Abonnements et données d’achat",
-        "Gérez ou résiliez votre abonnement dans les réglages d’abonnements Apple. Utilisez Restaurer les achats dans Luneta pour récupérer les accès éligibles. Supprimer l’app ou le compte Luneta ne résilie pas l’abonnement. Pour demander l’accès ou l’effacement de l’historique RevenueCat ou de l’identifiant de compte associé, contactez support@helloluneta.app. Désactiver Firebase Analytics n’arrête pas le traitement des abonnements."
+        `Gérez ou résiliez votre abonnement dans les réglages d’abonnements Apple. Utilisez Restaurer les achats dans Luneta pour récupérer les accès éligibles. Supprimer l’app ou le compte Luneta ne résilie pas l’abonnement. Pour demander l’accès ou l’effacement de l’historique RevenueCat ou de l’identifiant de compte associé, contactez ${supportEmail}. Désactiver Firebase Analytics n’arrête pas le traitement des abonnements.`
       ],
       [
         "Réflexion guidée en famille",
@@ -196,13 +198,13 @@ export const privacyUpdates = {
       ],
       [
         "Aufbewahrung von Kaufdaten und Datenschutzanfragen",
-        "Das Löschen des Luneta-Kontos oder Abmelden kündigt kein App-Store-Abonnement und fordert keine Löschung der Kaufdaten bei Apple und RevenueCat an. Diese Daten können für Abonnementverwaltung, Wiederherstellung und gesetzliche Pflichten aufbewahrt werden. Für Auskunft oder Löschung zugehöriger Kaufdaten kontaktieren Sie support@helloluneta.app; wir können Ihre Identität prüfen und die Anfrage mit dem jeweiligen Anbieter abstimmen. Diese Anbieter können Daten unter den geltenden vertraglichen und gesetzlichen Schutzmaßnahmen international verarbeiten."
+        `Das Löschen des Luneta-Kontos oder Abmelden kündigt kein App-Store-Abonnement und fordert keine Löschung der Kaufdaten bei Apple und RevenueCat an. Diese Daten können für Abonnementverwaltung, Wiederherstellung und gesetzliche Pflichten aufbewahrt werden. Für Auskunft oder Löschung zugehöriger Kaufdaten kontaktieren Sie ${supportEmail}; wir können Ihre Identität prüfen und die Anfrage mit dem jeweiligen Anbieter abstimmen. Diese Anbieter können Daten unter den geltenden vertraglichen und gesetzlichen Schutzmaßnahmen international verarbeiten.`
       ]
     ],
     "choices": [
       [
         "Abonnements und Kaufdaten",
-        "Verwalten oder kündigen Sie Ihr Abonnement in Apples Abonnementeinstellungen. Nutzen Sie Käufe wiederherstellen in Luneta, um berechtigte Zugänge wiederherzustellen. Das Löschen der App oder des Luneta-Kontos kündigt kein Abonnement. Für Auskunft oder Löschung der RevenueCat-Kaufhistorie oder verknüpften Kontokennung kontaktieren Sie support@helloluneta.app. Das Deaktivieren von Firebase Analytics stoppt die Abonnementverarbeitung nicht."
+        `Verwalten oder kündigen Sie Ihr Abonnement in Apples Abonnementeinstellungen. Nutzen Sie Käufe wiederherstellen in Luneta, um berechtigte Zugänge wiederherzustellen. Das Löschen der App oder des Luneta-Kontos kündigt kein Abonnement. Für Auskunft oder Löschung der RevenueCat-Kaufhistorie oder verknüpften Kontokennung kontaktieren Sie ${supportEmail}. Das Deaktivieren von Firebase Analytics stoppt die Abonnementverarbeitung nicht.`
       ],
       [
         "Begleitete Familienreflexion",
@@ -231,13 +233,13 @@ export const privacyUpdates = {
       ],
       [
         "Conservazione degli acquisti e richieste sulla privacy",
-        "Eliminare l’account Luneta o disconnettersi non equivale ad annullare un abbonamento App Store né a richiedere l’eliminazione dei dati di acquisto presso Apple e RevenueCat. Questi dati possono essere conservati per gestire abbonamenti, ripristinare acquisti e adempiere agli obblighi legali. Per richiedere accesso o eliminazione dei dati di acquisto associati, scrivi a support@helloluneta.app; possiamo verificare l’identità e coordinare la richiesta con il fornitore interessato. Questi fornitori possono trattare dati a livello internazionale con le tutele contrattuali e legali applicabili."
+        `Eliminare l’account Luneta o disconnettersi non equivale ad annullare un abbonamento App Store né a richiedere l’eliminazione dei dati di acquisto presso Apple e RevenueCat. Questi dati possono essere conservati per gestire abbonamenti, ripristinare acquisti e adempiere agli obblighi legali. Per richiedere accesso o eliminazione dei dati di acquisto associati, scrivi a ${supportEmail}; possiamo verificare l’identità e coordinare la richiesta con il fornitore interessato. Questi fornitori possono trattare dati a livello internazionale con le tutele contrattuali e legali applicabili.`
       ]
     ],
     "choices": [
       [
         "Abbonamenti e dati di acquisto",
-        "Gestisci o annulla il tuo abbonamento nelle impostazioni degli abbonamenti Apple. Usa Ripristina acquisti in Luneta per recuperare gli accessi idonei. Eliminare l’app o l’account Luneta non annulla l’abbonamento. Per richiedere accesso o eliminazione della cronologia RevenueCat o dell’identificativo associato, scrivi a support@helloluneta.app. Disattivare Firebase Analytics non interrompe il trattamento degli abbonamenti."
+        `Gestisci o annulla il tuo abbonamento nelle impostazioni degli abbonamenti Apple. Usa Ripristina acquisti in Luneta per recuperare gli accessi idonei. Eliminare l’app o l’account Luneta non annulla l’abbonamento. Per richiedere accesso o eliminazione della cronologia RevenueCat o dell’identificativo associato, scrivi a ${supportEmail}. Disattivare Firebase Analytics non interrompe il trattamento degli abbonamenti.`
       ],
       [
         "Riflessione guidata in famiglia",
@@ -266,13 +268,13 @@ export const privacyUpdates = {
       ],
       [
         "Conservación de suscripciones y solicitudes de privacidad",
-        "Eliminar la cuenta Luneta o cerrar sesión no equivale a cancelar una suscripción de App Store ni a solicitar la eliminación de registros de compra de Apple y RevenueCat. Estos registros pueden conservarse según sea necesario para administrar suscripciones, restaurar compras y cumplir obligaciones legales. Para solicitar acceso o eliminación de datos de compra asociados, escribe a support@helloluneta.app; podemos verificar tu identidad y coordinar la solicitud con el proveedor correspondiente. Estos proveedores pueden tratar datos internacionalmente con las protecciones contractuales y legales aplicables."
+        `Eliminar la cuenta Luneta o cerrar sesión no equivale a cancelar una suscripción de App Store ni a solicitar la eliminación de registros de compra de Apple y RevenueCat. Estos registros pueden conservarse según sea necesario para administrar suscripciones, restaurar compras y cumplir obligaciones legales. Para solicitar acceso o eliminación de datos de compra asociados, escribe a ${supportEmail}; podemos verificar tu identidad y coordinar la solicitud con el proveedor correspondiente. Estos proveedores pueden tratar datos internacionalmente con las protecciones contractuales y legales aplicables.`
       ]
     ],
     "choices": [
       [
         "Suscripciones y datos de compra",
-        "Administra o cancela tu suscripción en la configuración de suscripciones de Apple. Usa Restaurar compras en Luneta para recuperar accesos elegibles. Eliminar la app o la cuenta Luneta no cancela la suscripción. Para solicitar acceso o eliminación del historial de compras en RevenueCat o del identificador de cuenta vinculado, escribe a support@helloluneta.app. Desactivar Firebase Analytics no detiene el tratamiento de suscripciones."
+        `Administra o cancela tu suscripción en la configuración de suscripciones de Apple. Usa Restaurar compras en Luneta para recuperar accesos elegibles. Eliminar la app o la cuenta Luneta no cancela la suscripción. Para solicitar acceso o eliminación del historial de compras en RevenueCat o del identificador de cuenta vinculado, escribe a ${supportEmail}. Desactivar Firebase Analytics no detiene el tratamiento de suscripciones.`
       ],
       [
         "Reflexión Guiada en Familia",
