@@ -1,4 +1,5 @@
 ---
+import { supportEmail } from '../content/contacts.js';
 import LegalPage from './LegalPage.astro';
 
 const { locale = 'en' } = Astro.props;
@@ -43,5 +44,5 @@ const t = translations[locale];
 <LegalPage locale={locale} eyebrow={t.eyebrow} title={t.title} intro={t.intro} updated={t.updated} updatedLabel={t.updatedLabel}>
     <p class="notice">{t.notice}</p>
     {t.sections.map(([heading, body]) => <><h2>{heading}</h2><p>{body}</p></>)}
-    <p class="support-actions"><a class="button primary" href={`mailto:support@helloluneta.app?subject=${encodeURIComponent(`Luneta ${t.title}`)}`}>{t.feedback}</a></p>
+    <p class="support-actions"><a class="button primary" href={`mailto:${supportEmail}?subject=${encodeURIComponent(`Luneta ${t.title}`)}`}>{t.feedback}</a></p>
 </LegalPage>

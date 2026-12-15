@@ -1,8 +1,4 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContactForm from '../../components/ContactForm.astro';
+import HelpPage from '../../components/HelpPage.astro';
 ---
-<BaseLayout lang="es" pagePath="support" title="Soporte | Luneta" description="Ayuda, preguntas frecuentes y contacto con el equipo de Luneta.">
-<section class="legal-hero"><div class="container"><p class="eyebrow">Soporte</p><h1>¿Cómo podemos ayudarte?</h1><p>Respuestas claras para cuidar la experiencia de tu familia.</p><div class="support-actions"><a class="button primary" href="mailto:support@helloluneta.app?subject=Soporte%20Luneta">Contactar con soporte</a></div></div></section>
-<section class="legal"><h2>Preguntas frecuentes</h2><div class="support-grid"><article class="support-card"><h2>¿Quién crea la cuenta?</h2><p>Solo una persona adulta responsable, que administra la familia y los perfiles infantiles.</p></article><article class="support-card"><h2>¿Cómo elimino mi cuenta?</h2><p>En la app, abre Configuración, accede a tu cuenta y selecciona «Eliminar cuenta».</p></article><article class="support-card"><h2>¿Dónde se guardan las fotos de perfil y las grabaciones de voz?</h2><p>Localmente en el dispositivo. Los archivos multimedia no se suben a la base de datos de Luneta.</p></article><article class="support-card"><h2>¿Luneta sustituye la terapia?</h2><p>No. Luneta apoya las conversaciones familiares y no ofrece diagnóstico ni tratamiento.</p></article></div><h2>Contacto</h2><p><a href="mailto:support@helloluneta.app">support@helloluneta.app</a></p><p>Incluye la versión de la app y una descripción del problema. No envíes contraseñas, documentos ni información sensible innecesaria.</p><ContactForm locale="es" /></section>
-</BaseLayout>
+<HelpPage locale="es" page="support" />

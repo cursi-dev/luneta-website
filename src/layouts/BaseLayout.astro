@@ -1,5 +1,7 @@
 ---
 import {brandCopy} from '../content/brand';
+import { help } from '../content/help.js';
+import { supportEmail, teamEmail } from '../content/contacts.js';
 const { title, description, lang = 'en', pagePath = '' } = Astro.props;
 const locale = lang === 'pt-PT' ? 'pt-pt' : lang === 'es-MX' ? 'es-mx' : lang.startsWith('pt') ? 'pt' : lang.startsWith('es') ? 'es' : lang.startsWith('fr') ? 'fr' : lang.startsWith('de') ? 'de' : lang.startsWith('it') ? 'it' : 'en';
 const prefixes = { en: '', pt: '/pt', 'pt-pt': '/pt-pt', es: '/es', 'es-mx': '/es-mx', fr: '/fr', de: '/de', it: '/it' };
@@ -93,6 +95,7 @@ const current = (path) => pagePath === path ? 'page' : undefined;
                     <a href={localizedPath(locale, 'accessibility')}>{guidance.accessibility}</a>
                     <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
                     <a href={localizedPath(locale, 'support')}>{copy.support}</a>
+                    <a href={localizedPath(locale, 'contact')}>{help[locale].contact}</a>
                     <strong>{resources.label}</strong>
                     <a href={localizedPath(locale, 'how-we-build')}>{resources.how}</a>
                     <a href={localizedPath(locale, 'technical-case-study')}>{resources.caseStudy}</a>
@@ -112,6 +115,10 @@ const current = (path) => pagePath === path ? 'page' : undefined;
             <div>
                 <a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a>
                 <p>{copy.tagline}</p>
+                <div class="footer-addresses">
+                    <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+                    <a href={`mailto:${teamEmail}`}>{teamEmail}</a>
+                </div>
             </div>
             <div class="footer-cols">
                 <div>
@@ -122,13 +129,18 @@ const current = (path) => pagePath === path ? 'page' : undefined;
                     <a href={localizedPath(locale, 'roadmap')}>{resources.roadmap}</a>
                 </div>
                 <div>
-                    <h2>{copy.legalHub}</h2>
-                    <a href={localizedPath(locale,'brand')}>{brandCopy[locale].brand}</a>
+                    <h2>{resources.label}</h2>
                     <a href={localizedPath(locale, 'support')}>{copy.support}</a>
+                    <a href={localizedPath(locale, 'contact')}>{help[locale].contact}</a>
+                    <a href={localizedPath(locale, 'support') + '/#faq'}>{help[locale].faq}</a>
+                    <a href={localizedPath(locale, 'brand')}>{brandCopy[locale].brand}</a>
+                </div>
+                <div>
+                    <h2>{copy.legalHub}</h2>
                     <a href={localizedPath(locale, 'privacy')}>{copy.privacy}</a>
-                    <a href={localizedPath(locale, 'privacy-choices')}>{copy.choices}</a>
                     <a href={localizedPath(locale, 'terms')}>{copy.terms}</a>
-                    <a href="mailto:support@helloluneta.app">{brandCopy[locale].contact}</a>
+                    <a href={localizedPath(locale, 'delete-account')}>{help[locale].remove}</a>
+                    <a href={localizedPath(locale, 'privacy-choices')}>{copy.choices}</a>
                 </div>
                 <div>
                     <h2>{copy.behind}</h2>
@@ -139,7 +151,7 @@ const current = (path) => pagePath === path ? 'page' : undefined;
                 </div>
             </div>
         </div>
-        <div class="footer-bottom"><span>{copy.language} · {copy.languageName}</span><a href="https://cursi.dev/" class="made-by" lang="en" aria-label="Made by cursi.">
+        <div class="footer-bottom"><span>© {new Date().getFullYear()} Luneta</span><span>{copy.language} · {copy.languageName}</span><a href="https://cursi.dev/" class="made-by" lang="en" aria-label="Made by cursi.">
  Made by
  <img class="studio-light" src="/studio/cursi-wordmark-light.svg" alt="" width="54" height="17" />
  <img class="studio-dark" src="/studio/cursi-wordmark-dark.svg" alt="" width="54" height="17" />
@@ -217,7 +229,7 @@ img{max-width:100%}
 .mobile-menu summary span{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
 .mobile-menu strong{display:block;padding:12px 12px 3px;color:var(--ink);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:700 16px/1 Manrope,sans-serif;cursor:pointer}
-.button.primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(143,71,255,.28)}
+.button.primary{background:color-mix(in srgb,var(--brand) 90%,black);color:#fff;box-shadow:0 10px 24px rgba(143,71,255,.28)}
 .button.primary:hover{background:#7B38DC}
 .text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 16px/1.2 Manrope,sans-serif;color:var(--brand-ink)}
 .text-link:hover{color:var(--brand)}
@@ -229,7 +241,11 @@ footer{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:56px 0 32px;bor
 .footer-top{display:flex;justify-content:space-between;gap:40px;align-items:flex-start}
 .footer-brand img{width:38px;height:38px;border-radius:11px}
 .footer-top p{max-width:280px;margin:12px 0 0;color:var(--muted);font-size:15px}
-.footer-cols{display:grid;grid-template-columns:repeat(3,auto);gap:56px;font-size:15px}
+.footer-addresses{display:grid;margin-top:16px;font-size:15px;font-weight:650;color:var(--brand-ink);overflow-wrap:anywhere}
+.footer-addresses a{padding:6px 0;justify-self:start;max-width:100%}
+.footer-addresses a:hover{text-decoration:underline}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2vw,32px);font-size:15px;max-width:800px}
+.footer-cols a,.footer-cols h2{hyphens:auto;overflow-wrap:anywhere}
 .footer-cols h2{margin:0 0 12px;color:var(--ink);font:800 13px/1.2 Manrope,sans-serif}
 .footer-cols a{display:block;padding:5px 0;color:var(--muted)}
 .footer-cols a:hover,.footer-bottom a:hover{color:var(--brand-ink)}
@@ -270,7 +286,7 @@ footer{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:56px 0 32px;bor
 .support-card p{margin:0}
 .support-actions{margin-top:1.5rem}
 @media(max-width:1100px){.site-header nav,.soon{display:none}.mobile-menu{display:block}}
-@media(max-width:900px){.legal-layout{grid-template-columns:1fr;gap:0;padding-top:28px}.toc{display:none}.mtoc{display:block}.footer-top{display:block}.footer-cols{grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}}
+@media(max-width:900px){.legal-layout{grid-template-columns:1fr;gap:0;padding-top:28px}.toc{display:none}.mtoc{display:block}.footer-top{display:block}.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}.footer-cols a,.footer-addresses a{display:flex;align-items:center;min-height:44px}}
 @media(max-width:560px){body{font-size:16px}.container{width:calc(100% - 40px)}.site-header{top:10px;width:calc(100% - 20px);height:60px;margin-top:10px}.legal-hero{padding:48px 0 28px}.legal-hero p{font-size:17px}.doc h2{font-size:21px}.footer-bottom{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0F0716;--surface:#1B1422;--soft:#241A31;--ink:#FFFFFF;--muted:#B5ACBE;--line:#34293F;--brand:#8F47FF;--brand-ink:#B98AFF;--violet:#8F47FF;--violet-dark:#B98AFF;--header:color-mix(in srgb,var(--surface) 88%,transparent)}.site-header,.language-picker>div,.mobile-menu>div{box-shadow:0 16px 40px rgba(0,0,0,.35)}.status-available{color:#99D9D2}.status-exploring{color:#FFB95C}.status-evolving{color:var(--brand-ink)}}

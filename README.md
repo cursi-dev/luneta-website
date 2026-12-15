@@ -124,6 +124,15 @@ Para mudanças de conteúdo, navegação ou layout, confira também:
 
 O build é gerado em `dist/`, que não deve ser commitado.
 
+## Contatos públicos
+
+- [Suporte](https://helloluneta.app/pt/support) e [exclusão da conta](https://helloluneta.app/pt/delete-account) usam [support@helloluneta.app](mailto:support@helloluneta.app).
+- [Contato geral](https://helloluneta.app/pt/contact), imprensa, marca e parcerias usam [team@helloluneta.app](mailto:team@helloluneta.app).
+
+Edite [contacts.js](src/content/contacts.js) para mudar os canais do site e do Worker. Mantenha [help.js](src/content/help.js) alinhado aos rótulos do app em cada idioma. Para atualizar os arquivos de marca, siga as instruções de empacotamento em `lunetaapp/docs/BRAND.md` e confira a igualdade de todos os arquivos em `public/brand/kit/`, inclusive o ZIP. Nunca inclua contas pessoais nesse material.
+
+Rode `npm test`, `npm run build`, `node scripts/verify-contacts.mjs` e `node scripts/verify-privacy.mjs` antes de publicar. O teste de envio usa dados fictícios e simula as chamadas externas.
+
 ## Formulário de contato
 
 `src/worker.js` atende `POST /api/contact`. O fluxo:
@@ -134,11 +143,13 @@ O build é gerado em `dist/`, que não deve ser commitado.
 4. envia a mensagem pelo Resend;
 5. escapa conteúdo inserido antes de montar o HTML do e-mail.
 
+O formulário encaminha um pedido de ajuda à equipe. O remetente configurado é `Luneta Support <support@helloluneta.app>` e o destinatário é o suporte. O campo `Reply-To` mantém o endereço validado de quem escreveu, para que a equipe possa responder. Confirme o domínio autorizado na conta do Resend usada pelo Worker antes de trocar o remetente.
+
 Os segredos `TURNSTILE_SECRET` e `RESEND_API_KEY` pertencem ao ambiente do Cloudflare e nunca devem aparecer no repositório, logs, issues ou pull requests.
 
 ## Build, publicação e notificações
 
-O GitHub Actions executa `npm ci`, `npm test` e `npm run build` em pull requests e pushes para `main`.
+O GitHub Actions executa `npm ci`, `npm test`, `npm run build` e `node scripts/verify-contacts.mjs` em pull requests e pushes para `main`.
 
 O comando abaixo realiza um deploy externo real e só deve ser executado com autorização explícita do proprietário:
 

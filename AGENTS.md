@@ -25,6 +25,7 @@ Estas instruções se aplicam a todos os agentes e contribuidores que trabalham 
 - Reutilize tokens, fontes e componentes existentes. Evite páginas genéricas compostas apenas por cards.
 - Prefira HTML semântico e CSS responsivo a imagens estáticas para diagramas, conteúdo estrutural e controles.
 - O Worker principal vive em `src/worker.js`; mantenha `/api/contact` restrito e não enfraqueça validação de origem, tamanho, campos, Turnstile ou escaping.
+- Use os canais públicos de `src/content/contacts.js` para suporte e parcerias. Confira as [regras de contato](README.md#contatos-públicos) e rode `node scripts/verify-contacts.mjs` após o build.
 - Não exponha detalhes internos de segurança, nomes privados, credenciais ou informações que facilitem abuso.
 
 ## Localização

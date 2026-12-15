@@ -1,4 +1,5 @@
 ---
+import { supportEmail } from '../content/contacts.js';
 import {brandCopy} from '../content/brand';
 const { eyebrow, title, intro, updated = '', updatedLabel = '', locale = 'en' } = Astro.props;
 const prefix = locale === 'en' ? '' : `/${locale}`;
@@ -20,7 +21,7 @@ const href = (path) => `${prefix}/${path}`;
         <p class="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p>{intro}</p>
-        {Astro.url.pathname.split('/').includes('terms') && <p>{brandCopy[locale].owner} <a class="text-link" href="mailto:support@helloluneta.app">support@helloluneta.app</a></p>}
+        {Astro.url.pathname.split('/').includes('terms') && <p>{brandCopy[locale].owner} <a class="text-link" href={`mailto:${supportEmail}`}>{supportEmail}</a></p>}
         <div class="legal-meta">
             {updated && <span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.4"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>

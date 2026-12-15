@@ -1,3 +1,5 @@
+import { supportEmail, supportSender } from './content/contacts.js';
+
 const allowedOrigins = new Set(['https://helloluneta.app', 'http://localhost:4321', 'http://localhost:8787']);
 
 export default {
@@ -30,8 +32,8 @@ export async function handleContact(request, env) {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            from: 'Luneta Support <support@helloluneta.app>',
-            to: ['support@helloluneta.app'],
+            from: supportSender,
+            to: [supportEmail],
             reply_to: fields.email,
             subject: `[Luneta website] ${fields.subject}`,
             text: `Name: ${fields.name}\nEmail: ${fields.email}\nLocale: ${fields.locale}\n\n${fields.message}`,

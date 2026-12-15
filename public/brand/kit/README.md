@@ -22,4 +22,4 @@ Manrope for the name and body. Instrument Serif Italic for a short, warm emphasi
 
 **Avoid** — LUNETA
 
-[Brand use](BRAND_USAGE.md) · [team@cursi.dev](mailto:team@cursi.dev)
+[Brand use](BRAND_USAGE.md) · [team@helloluneta.app](mailto:team@helloluneta.app)
