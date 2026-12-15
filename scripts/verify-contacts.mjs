@@ -37,8 +37,11 @@ for (const prefix of ['', ...supportedLocales]) {
         }
         assert.ok(sitemap.includes(`<loc>${origin}${path}/</loc>`), path);
         const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-        assert.ok(main.includes(`data-copy-email="${supportEmail}"`), path);
-        assert.ok(main.includes(`href="mailto:${supportEmail}?subject=`), path);
+        const primary = page === 'contact' ? teamEmail : supportEmail;
+        assert.ok(main.includes(`data-copy-email="${primary}"`), path);
+        assert.ok(main.includes(`>${page === 'contact' ? copy.teamAction : copy.action}</a>`), path);
+        assert.equal(main.includes(`href="mailto:${supportEmail}"`), true, path);
+        assert.ok(main.includes(`href="mailto:${primary}?subject=`), path);
         assert.equal(main.includes(`href="mailto:${teamEmail}"`), page !== 'delete-account', path);
         assert.equal(main.includes('data-contact-form'), page === 'support', path);
         for (const [, href] of html.matchAll(/href="(\/[^"?#]*)(?:[?#][^"]*)?"/g)) {
