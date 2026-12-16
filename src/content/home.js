@@ -1,0 +1,58 @@
+export const homeCopy = {
+    en: {
+        lang: 'en',
+        title: 'Luneta — Emotions in the family',
+        tagline: 'A hug can be an answer, too.',
+        accent: 'hug',
+        description: 'Your child can share how they feel and what might help. You decide together when to talk.',
+    },
+    pt: {
+        lang: 'pt-BR',
+        title: 'Luneta — Emoções em família',
+        tagline: 'Um abraço também é uma resposta.',
+        accent: 'abraço',
+        description: 'Seu filho pode mostrar como se sente e o que ajudaria naquele momento. Vocês escolhem quando conversar.',
+    },
+    'pt-pt': {
+        lang: 'pt-PT',
+        title: 'Luneta — Emoções em família',
+        tagline: 'Um abraço também é uma resposta.',
+        accent: 'abraço',
+        description: 'O seu filho pode mostrar como se sente e o que lhe faria bem. Em conjunto, escolhem quando conversar.',
+    },
+    es: {
+        lang: 'es-ES',
+        title: 'Luneta — Emociones en familia',
+        tagline: 'Un abrazo también es una respuesta.',
+        accent: 'abrazo',
+        description: 'Tu hijo puede contar cómo se siente y qué le vendría bien. Vosotros elegís cuándo hablar.',
+    },
+    'es-mx': {
+        lang: 'es-MX',
+        title: 'Luneta — Emociones en familia',
+        tagline: 'Un abrazo también es una respuesta.',
+        accent: 'abrazo',
+        description: 'Tu hijo puede compartir cómo se siente y qué le ayudaría. Ustedes deciden cuándo platicar.',
+    },
+    fr: {
+        lang: 'fr',
+        title: 'Luneta — Émotions en famille',
+        tagline: 'Un câlin aussi peut être une réponse.',
+        accent: 'câlin',
+        description: 'Votre enfant peut montrer ce qu’il ressent et ce qui lui ferait du bien. Ensemble, vous choisissez quand en parler.',
+    },
+    de: {
+        lang: 'de',
+        title: 'Luneta — Gefühle in der Familie',
+        tagline: 'Auch eine Umarmung ist eine Antwort.',
+        accent: 'Umarmung',
+        description: 'Dein Kind kann zeigen, wie es sich fühlt und was ihm guttun würde. Ihr entscheidet gemeinsam, wann ihr darüber sprecht.',
+    },
+    it: {
+        lang: 'it',
+        title: 'Luneta — Emozioni in famiglia',
+        tagline: 'Anche un abbraccio è una risposta.',
+        accent: 'abbraccio',
+        description: 'Tuo figlio può mostrare come si sente e cosa gli farebbe bene. Insieme decidete quando parlarne.',
+    },
+};

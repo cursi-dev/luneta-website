@@ -1,21 +1,22 @@
 ---
 import {brandCopy} from '../content/brand';
+import { homeCopy } from '../content/home.js';
 import { help } from '../content/help.js';
 import { supportEmail, teamEmail } from '../content/contacts.js';
-const { title, description, lang = 'en', pagePath = '' } = Astro.props;
+const { title, description, lang = 'en', pagePath = '', isHome = false } = Astro.props;
 const locale = lang === 'pt-PT' ? 'pt-pt' : lang === 'es-MX' ? 'es-mx' : lang.startsWith('pt') ? 'pt' : lang.startsWith('es') ? 'es' : lang.startsWith('fr') ? 'fr' : lang.startsWith('de') ? 'de' : lang.startsWith('it') ? 'it' : 'en';
 const prefixes = { en: '', pt: '/pt', 'pt-pt': '/pt-pt', es: '/es', 'es-mx': '/es-mx', fr: '/fr', de: '/de', it: '/it' };
 const home = `${prefixes[locale]}/`;
 const localizedPath = (targetLocale, path = pagePath) => `${prefixes[targetLocale]}${path ? `/${path}` : '/'}`;
 const copy = {
-    en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', choices: 'Privacy choices', store: 'Luneta on the App Store — coming soon', soon: 'Coming soon', soonStore: 'on the App Store', menu: 'Open menu', tagline: 'A gentle space for family emotions.', language: 'Language', languageName: 'English', product: 'Product', legalHub: 'Legal center', behind: 'Behind the scenes' },
-    pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', choices: 'Escolhas de privacidade', store: 'Luneta na App Store — em breve', soon: 'Em breve', soonStore: 'na App Store', menu: 'Abrir menu', tagline: 'Um espaço gentil para emoções em família.', language: 'Idioma', languageName: 'Português (Brasil)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
-    'pt-pt': { skip: 'Saltar para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Apoio', choices: 'Opções de Privacidade', store: 'Luneta na App Store — brevemente', soon: 'Brevemente', soonStore: 'na App Store', menu: 'Abrir menu', tagline: 'Um espaço acolhedor para as emoções em família.', language: 'Idioma', languageName: 'Português (Portugal)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
-    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en la App Store — próximamente', soon: 'Próximamente', soonStore: 'en la App Store', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma', languageName: 'Español (España)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
-    'es-mx': { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en App Store — próximamente', soon: 'Próximamente', soonStore: 'en App Store', menu: 'Abrir menú', tagline: 'Un espacio amable para las emociones en familia.', language: 'Idioma', languageName: 'Español (México)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
-    fr: { skip: 'Aller au contenu', home: 'Accueil de Luneta', nav: 'Navigation principale', how: 'Comment ça marche', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance', choices: 'Options de confidentialité', store: 'Luneta sur l’App Store — bientôt disponible', soon: 'Bientôt', soonStore: 'sur l’App Store', menu: 'Ouvrir le menu', tagline: 'Un espace bienveillant pour les émotions en famille.', language: 'Langue', languageName: 'Français', product: 'Produit', legalHub: 'Centre juridique', behind: 'Coulisses' },
-    de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', choices: 'Datenschutzoptionen', store: 'Luneta im App Store — bald verfügbar', soon: 'Bald', soonStore: 'im App Store', menu: 'Menü öffnen', tagline: 'Ein behutsamer Raum für Gefühle in der Familie.', language: 'Sprache', languageName: 'Deutsch', product: 'Produkt', legalHub: 'Rechtliches', behind: 'Hinter den Kulissen' },
-    it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', choices: 'Opzioni privacy', store: 'Luneta su App Store — prossimamente', soon: 'Prossimamente', soonStore: 'su App Store', menu: 'Apri menu', tagline: 'Uno spazio gentile per le emozioni in famiglia.', language: 'Lingua', languageName: 'Italiano', product: 'Prodotto', legalHub: 'Centro legale', behind: 'Dietro le quinte' }
+    en: { skip: 'Skip to content', home: 'Luneta home', nav: 'Main navigation', how: 'How it works', privacy: 'Privacy', terms: 'Terms', support: 'Support', choices: 'Privacy choices', store: 'Luneta on the App Store — coming soon', soon: 'Coming soon', soonStore: 'on the App Store', menu: 'Open menu', language: 'Language', languageName: 'English', product: 'Product', legalHub: 'Legal center', behind: 'Behind the scenes' },
+    pt: { skip: 'Pular para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Suporte', choices: 'Escolhas de privacidade', store: 'Luneta na App Store — em breve', soon: 'Em breve', soonStore: 'na App Store', menu: 'Abrir menu', language: 'Idioma', languageName: 'Português (Brasil)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
+    'pt-pt': { skip: 'Saltar para o conteúdo', home: 'Início do Luneta', nav: 'Navegação principal', how: 'Como funciona', privacy: 'Privacidade', terms: 'Termos', support: 'Apoio', choices: 'Opções de Privacidade', store: 'Luneta na App Store — brevemente', soon: 'Brevemente', soonStore: 'na App Store', menu: 'Abrir menu', language: 'Idioma', languageName: 'Português (Portugal)', product: 'Produto', legalHub: 'Central legal', behind: 'Bastidores' },
+    es: { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en la App Store — próximamente', soon: 'Próximamente', soonStore: 'en la App Store', menu: 'Abrir menú', language: 'Idioma', languageName: 'Español (España)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
+    'es-mx': { skip: 'Saltar al contenido', home: 'Inicio de Luneta', nav: 'Navegación principal', how: 'Cómo funciona', privacy: 'Privacidad', terms: 'Términos', support: 'Soporte', choices: 'Opciones de privacidad', store: 'Luneta en App Store — próximamente', soon: 'Próximamente', soonStore: 'en App Store', menu: 'Abrir menú', language: 'Idioma', languageName: 'Español (México)', product: 'Producto', legalHub: 'Centro legal', behind: 'Detrás del proyecto' },
+    fr: { skip: 'Aller au contenu', home: 'Accueil de Luneta', nav: 'Navigation principale', how: 'Comment ça marche', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance', choices: 'Options de confidentialité', store: 'Luneta sur l’App Store — bientôt disponible', soon: 'Bientôt', soonStore: 'sur l’App Store', menu: 'Ouvrir le menu', language: 'Langue', languageName: 'Français', product: 'Produit', legalHub: 'Centre juridique', behind: 'Coulisses' },
+    de: { skip: 'Zum Inhalt springen', home: 'Luneta Startseite', nav: 'Hauptnavigation', how: 'So funktioniert es', privacy: 'Datenschutz', terms: 'Bedingungen', support: 'Support', choices: 'Datenschutzoptionen', store: 'Luneta im App Store — bald verfügbar', soon: 'Bald', soonStore: 'im App Store', menu: 'Menü öffnen', language: 'Sprache', languageName: 'Deutsch', product: 'Produkt', legalHub: 'Rechtliches', behind: 'Hinter den Kulissen' },
+    it: { skip: 'Vai al contenuto', home: 'Home di Luneta', nav: 'Navigazione principale', how: 'Come funziona', privacy: 'Privacy', terms: 'Termini', support: 'Assistenza', choices: 'Opzioni privacy', store: 'Luneta su App Store — prossimamente', soon: 'Prossimamente', soonStore: 'su App Store', menu: 'Apri menu', language: 'Lingua', languageName: 'Italiano', product: 'Prodotto', legalHub: 'Centro legale', behind: 'Dietro le quinte' }
 }[locale];
 const guidance = {
     en: { age: 'Age guide', accessibility: 'Accessibility' },
@@ -46,6 +47,8 @@ const current = (path) => pagePath === path ? 'page' : undefined;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {isHome && <meta property="og:title" content={`Luneta — ${homeCopy[locale].tagline}`} />}
+    {isHome && <meta property="og:description" content={description} />}
     <meta name="theme-color" content="#FBFAFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0716" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-light.png" />
@@ -114,7 +117,7 @@ const current = (path) => pagePath === path ? 'page' : undefined;
         <div class="footer-top">
             <div>
                 <a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a>
-                <p>{copy.tagline}</p>
+                <p>{homeCopy[locale].tagline}</p>
                 <div class="footer-addresses">
                     <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
                     <a href={`mailto:${teamEmail}`}>{teamEmail}</a>
