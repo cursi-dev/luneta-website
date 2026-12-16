@@ -2,6 +2,11 @@
 
 As versões do site são registradas como releases do GitHub. O campo `package.json` permanece histórico e não define a versão publicada do site.
 
+## 1.7.2
+
+- A página inicial e o rodapé apresentam a nova assinatura do Luneta em oito variantes regionais. A descrição da página também aparece nos metadados de busca e compartilhamento.
+- As páginas de suporte, contato e ajuda com a conta distinguem os canais de atendimento e de contato com a equipe em cada idioma.
+
 ## 1.6.2
 
 - O site restringe a incorporação das páginas em outros domínios e mantém os scripts do formulário de contato e da navegação em arquivos locais.

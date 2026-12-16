@@ -47,6 +47,8 @@ workers/              Workers auxiliares, incluindo notificações de build
 
 ## Idiomas e rotas
 
+[home.js](src/content/home.js) reúne a assinatura, a palavra em destaque e a descrição da página inicial por idioma. A abertura e o rodapé usam a mesma assinatura. A descrição também serve para busca e compartilhamento. Após o build, [verify-home.mjs](scripts/verify-home.mjs) verifica os textos e os links nas nove rotas, incluindo o alias inglês.
+
 O inglês sem prefixo é a versão padrão e canônica. `/en` permanece como alias compatível.
 
 | Idioma | Prefixo | Tag HTML / hreflang |
