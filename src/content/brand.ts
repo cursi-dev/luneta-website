@@ -24,7 +24,7 @@ export const brandCopy = {
     header: "Cabeçalho",
     credit: "Assinatura",
     intro:
-      "Uma luneta para olhar para dentro. O violeta une o ícone ao nome. Em 16 px, reconhecemos a silhueta. Em 32 px, aparecem os dois olhos.",
+      "Uma luneta para olhar para dentro. O violeta une o ícone ao nome. Ela olha para você, com dois olhos na lente, visíveis desde 16 px.",
     fonts:
       "Manrope dá forma ao nome e aos textos. Instrument Serif em itálico destaca uma palavra de cada vez. SIL OFL 1.1.",
     spacing:
@@ -61,7 +61,7 @@ export const brandCopy = {
     header: "Cabeçalho",
     credit: "Assinatura",
     intro:
-      "Uma luneta para olhar para dentro. O violeta liga o ícone ao nome. A silhueta reconhece-se a 16 px e os dois olhos distinguem-se a 32 px.",
+      "Uma luneta para olhar para dentro. O violeta liga o ícone ao nome. Está virada para si, com dois olhos na lente que se distinguem a partir de 16 px.",
     fonts:
       "Manrope dá forma ao nome e ao texto. Instrument Serif em itálico realça uma palavra de cada vez. SIL OFL 1.1.",
     spacing:
@@ -98,7 +98,7 @@ export const brandCopy = {
     header: "Header",
     credit: "Signature",
     intro:
-      "A telescope for looking inward. Violet connects the icon to the name. At 16 px the silhouette stands out. At 32 px you can see both eyes.",
+      "A telescope for looking inward. Violet connects the icon to the name. It faces you, with two eyes in the lens that stay visible at 16 px.",
     fonts:
       "Manrope shapes the name and body text. Instrument Serif Italic brings emphasis to a single word. SIL OFL 1.1.",
     spacing:
@@ -135,7 +135,7 @@ export const brandCopy = {
     header: "Cabecera",
     credit: "Firma",
     intro:
-      "Un telescopio para mirar hacia dentro. El violeta une el icono y el nombre. A 16 px se reconoce la silueta. A 32 px se ven los dos ojos.",
+      "Un telescopio para mirar hacia dentro. El violeta une el icono y el nombre. Te mira de frente, con dos ojos en la lente que se ven desde los 16 px.",
     fonts:
       "Manrope da forma al nombre y al texto. Instrument Serif en cursiva destaca una palabra cada vez. SIL OFL 1.1.",
     spacing:
@@ -172,7 +172,7 @@ export const brandCopy = {
     header: "Encabezado",
     credit: "Firma",
     intro:
-      "Un telescopio para mirar hacia adentro. El violeta conecta el ícono con el nombre. A 16 px se distingue la silueta y a 32 px se ven los dos ojos.",
+      "Un telescopio para mirar hacia adentro. El violeta conecta el ícono con el nombre. Te mira de frente, con dos ojos en el lente que se distinguen desde 16 px.",
     fonts:
       "Usamos Manrope para el nombre y los textos. Instrument Serif en cursiva resalta una palabra a la vez. SIL OFL 1.1.",
     spacing:
@@ -209,7 +209,7 @@ export const brandCopy = {
     header: "En-tête",
     credit: "Signature",
     intro:
-      "Une lunette pour regarder en soi. Le violet relie l’icône au nom. À 16 px, on reconnaît la silhouette. À 32 px, on distingue les deux yeux.",
+      "Une lunette pour regarder en soi. Le violet relie l’icône au nom. Elle vous fait face, avec deux yeux dans la lentille, visibles dès 16 px.",
     fonts:
       "Manrope dessine le nom et le texte courant. Instrument Serif en italique met en relief un mot à la fois. SIL OFL 1.1.",
     spacing:
@@ -246,7 +246,7 @@ export const brandCopy = {
     header: "Kopfzeile",
     credit: "Signatur",
     intro:
-      "Ein Fernrohr für den Blick nach innen. Violett verbindet Symbol und Namen. Bei 16 px erkennt man die Silhouette, bei 32 px beide Augen.",
+      "Ein Fernrohr für den Blick nach innen. Violett verbindet Symbol und Namen. Es blickt nach vorn, mit zwei Augen in der Linse, die schon bei 16 px zu sehen sind.",
     fonts:
       "Manrope prägt den Namen und den Fließtext. Instrument Serif Italic hebt einzelne Wörter hervor. SIL OFL 1.1.",
     spacing:
@@ -283,7 +283,7 @@ export const brandCopy = {
     header: "Intestazione",
     credit: "Firma",
     intro:
-      "Un cannocchiale per guardarsi dentro. Il viola lega l’icona al nome. A 16 px si riconosce la sagoma, a 32 px si distinguono entrambi gli occhi.",
+      "Un cannocchiale per guardarsi dentro. Il viola lega l’icona al nome. Ti guarda, con due occhi nella lente che si vedono già a 16 px.",
     fonts:
       "Manrope dà forma al nome e ai testi. Instrument Serif in corsivo mette in risalto una parola alla volta. SIL OFL 1.1.",
     spacing:

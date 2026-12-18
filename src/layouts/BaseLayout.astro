@@ -71,7 +71,7 @@ const current = (path) => pagePath === path ? 'page' : undefined;
     <a class="skip" href="#conteudo">{copy.skip}</a>
     <header class="site-header">
         <a class="brand" href={home} aria-label={copy.home}>
-            <img src="/assets/app-icon.png" alt="" />
+            <picture><source media="(prefers-color-scheme: dark)" srcset="/assets/app-icon-dark.png" /><img src="/assets/app-icon.png" alt="" /></picture>
             <span>Luneta</span>
         </a>
         <nav aria-label={copy.nav}>
@@ -116,7 +116,7 @@ const current = (path) => pagePath === path ? 'page' : undefined;
     <footer>
         <div class="footer-top">
             <div>
-                <a class="brand footer-brand" href={home}><img src="/assets/app-icon.png" alt="" /><span>Luneta</span></a>
+                <a class="brand footer-brand" href={home}><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/app-icon-dark.png" /><img src="/assets/app-icon.png" alt="" /></picture><span>Luneta</span></a>
                 <p>{homeCopy[locale].tagline}</p>
                 <div class="footer-addresses">
                     <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
@@ -215,7 +215,7 @@ img{max-width:100%}
 .container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
 .site-header{position:sticky;top:14px;z-index:50;width:min(1160px,calc(100% - 32px));height:68px;margin:14px auto 0;padding:0 10px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--header);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(40,15,80,.07);backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:10px;font:800 19px/1 Manrope,sans-serif;letter-spacing:-.02em}
-.brand img{width:38px;height:38px;border-radius:11px}
+.brand picture{display:contents}.brand img{width:38px;height:38px;border-radius:11px}
 .site-header nav{display:flex;align-items:center;gap:28px;font:600 15px/1 Manrope,sans-serif;color:var(--muted)}
 .site-header nav a:hover,.site-header nav a[aria-current="page"]{color:var(--brand-ink)}
 .header-actions{display:flex;align-items:center;gap:8px}

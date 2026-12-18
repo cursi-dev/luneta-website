@@ -2,6 +2,10 @@
 
 As versões do site são registradas como releases do GitHub. O campo `package.json` permanece histórico e não define a versão publicada do site.
 
+## Não publicado
+
+- O cabeçalho, o rodapé, o favicon, o ícone da tela de início, a página de marca e o kit usam o novo ícone do Luneta. O cabeçalho e o rodapé acompanham a aparência clara ou escura do sistema. A ilustração da página inicial ainda mostra a luneta anterior.
+
 ## 1.7.2
 
 - A página inicial e o rodapé apresentam a nova assinatura do Luneta em oito variantes regionais. A descrição da página também aparece nos metadados de busca e compartilhamento.

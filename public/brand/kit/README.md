@@ -1,6 +1,6 @@
 # Luneta · Brand guide
 
-The small telescope invites a closer look at feelings. Keep both feet and the two eyes visible. At 16 px the silhouette carries the identity. At 32 px the eyes become clear. Use a capital L followed by lowercase letters.
+The telescope faces you, with two eyes in its lens, and invites a closer look at feelings. Keep the whole tube and both eyes visible. The 16 px favicon uses a simpler drawing with the same two eyes. Use a capital L followed by lowercase letters.
 
 ![Header, avatar and signature](applications.png)
 
