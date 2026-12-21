@@ -174,6 +174,8 @@ Não execute deploy do website ou dos Workers auxiliares como parte de validaç�
 
 ## Privacidade, assinaturas e reflexão
 
+O [guia de suporte sobre Premium](docs/premium-support.md) orienta a revisão de dúvidas dos responsáveis, recuperação de compras e disponibilidade por versão.
+
 A [Política de Privacidade PT-BR](https://helloluneta.app/pt/privacy) e as [Opções de Privacidade](https://helloluneta.app/pt/privacy-choices) documentam RevenueCat, histórico e estado de compras, vínculo com a conta e processamento local e temporário da Reflexão Guiada em Família. As divulgações estão disponíveis em todos os idiomas e variantes do site.
 
 A reflexão utiliza Foundation Models no dispositivo quando disponível, com conteúdo predefinido localizado como alternativa. Seus dados de entrada e resultados não são enviados a um provedor de IA na nuvem. Analytics opcional pode registrar categorias fixas de uso sem conteúdo familiar; verificações de assinatura e Firebase Remote Config são operações de rede separadas. Excluir a conta não cancela a assinatura Apple nem apaga automaticamente registros de compras dos fornecedores.

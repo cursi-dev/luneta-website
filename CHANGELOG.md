@@ -4,6 +4,8 @@ As versões do site são registradas como releases do GitHub. O campo `package.j
 
 ## Não publicado
 
+- Adiciona orientações editoriais para revisar dúvidas sobre Premium e restauração de compras sem alterar páginas públicas.
+
 - O cabeçalho, o rodapé, o favicon, o ícone da tela de início, a página de marca e o kit usam o novo ícone do Luneta. O cabeçalho e o rodapé acompanham a aparência clara ou escura do sistema. A ilustração da página inicial ainda mostra a luneta anterior.
 
 ## 1.7.2
