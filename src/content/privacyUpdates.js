@@ -7,7 +7,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Purchases, subscriptions and RevenueCat",
-        "Luneta uses Apple and RevenueCat to process App Store purchases, validate transactions, restore purchases and determine access to Premium features. RevenueCat processes purchase history and subscription status, including products, transaction identifiers, purchase and expiry dates, renewals and billing issues, for app functionality and subscription analytics. Apple handles payment details; Luneta does not receive card details through this integration.",
+        "Luneta uses Apple and RevenueCat to process App Store purchases, validate transactions, restore purchases and determine access to Pro features. RevenueCat processes purchase history and subscription status, including products, transaction identifiers, purchase and expiry dates, renewals and billing issues, for app functionality and subscription analytics. Apple handles payment details; Luneta does not receive card details through this integration.",
         "The app sends the signed-in account identifier to RevenueCat to link purchases and access rights to that account. RevenueCat can also use an anonymous app user identifier before account linking. This information can be linked to your identity through your Luneta account. The integration does not deliberately send names, emails, child profiles, emotional notes or recordings as customer attributes. This processing is separate from optional Firebase Analytics and is not used by Luneta for advertising tracking."
       ],
       [
@@ -33,7 +33,7 @@ export const privacyUpdates = {
       ],
       [
         "Guided Family Reflection",
-        "Using the reflection feature is optional. Closing or dismissing the experience clears its temporary result; cancelling discards pending generation. The original check-ins remain until deleted separately. In Settings, you can disable optional Analytics, including content-free reflection usage and feedback events. Local generation does not send reflection content to a hosted AI service; Premium checks and feature configuration are separate network operations."
+        "Using the reflection feature is optional. Closing or dismissing the experience clears its temporary result; cancelling discards pending generation. The original check-ins remain until deleted separately. In Settings, you can disable optional Analytics, including content-free reflection usage and feedback events. Local generation does not send reflection content to a hosted AI service; Pro checks and feature configuration are separate network operations."
       ]
     ]
   },
@@ -42,7 +42,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Compras, assinaturas e RevenueCat",
-        "O Luneta usa Apple e RevenueCat para processar compras na App Store, validar transações, restaurar compras e determinar o acesso aos recursos Premium. O RevenueCat trata histórico de compras e estado das assinaturas, incluindo produtos, identificadores de transação, datas de compra e vencimento, renovações e problemas de cobrança, para funcionalidade do app e análise de assinaturas. A Apple trata os dados de pagamento; o Luneta não recebe dados de cartão por essa integração.",
+        "O Luneta usa Apple e RevenueCat para processar compras na App Store, validar transações, restaurar compras e determinar o acesso aos recursos Pro. O RevenueCat trata histórico de compras e estado das assinaturas, incluindo produtos, identificadores de transação, datas de compra e vencimento, renovações e problemas de cobrança, para funcionalidade do app e análise de assinaturas. A Apple trata os dados de pagamento; o Luneta não recebe dados de cartão por essa integração.",
         "O app envia o identificador da conta conectada ao RevenueCat para vincular compras e direitos de acesso à conta. O RevenueCat também pode usar um identificador anônimo antes dessa vinculação. Essas informações podem ser vinculadas à sua identidade por meio da conta Luneta. A integração não envia deliberadamente nomes, e-mails, perfis infantis, notas emocionais ou gravações como atributos de cliente. Esse tratamento é separado do Firebase Analytics opcional e não é usado pelo Luneta para rastreamento publicitário."
       ],
       [
@@ -68,7 +68,7 @@ export const privacyUpdates = {
       ],
       [
         "Reflexão Guiada em Família",
-        "Usar a reflexão é opcional. Fechar ou dispensar a experiência limpa seu resultado temporário; cancelar descarta a geração pendente. Os registros originais permanecem até serem excluídos separadamente. Em Configurações, você pode desativar Analytics opcional, incluindo eventos de uso e avaliação da reflexão sem conteúdo familiar. A geração local não envia conteúdo da reflexão a um serviço de IA na nuvem; verificações Premium e configurações de disponibilidade são operações de rede separadas."
+        "Usar a reflexão é opcional. Fechar ou dispensar a experiência limpa seu resultado temporário; cancelar descarta a geração pendente. Os registros originais permanecem até serem excluídos separadamente. Em Configurações, você pode desativar Analytics opcional, incluindo eventos de uso e avaliação da reflexão sem conteúdo familiar. A geração local não envia conteúdo da reflexão a um serviço de IA na nuvem; verificações Pro e configurações de disponibilidade são operações de rede separadas."
       ]
     ]
   },
@@ -77,7 +77,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Compras, subscrições e RevenueCat",
-        "O Luneta utiliza a Apple e o RevenueCat para processar compras na App Store, validar transações, restaurar compras e determinar o acesso às funcionalidades Premium. O RevenueCat trata o histórico de compras e o estado das subscrições, incluindo produtos, identificadores de transação, datas de compra e validade, renovações e problemas de faturação, para o funcionamento da aplicação e análise de subscrições. A Apple trata os dados de pagamento; o Luneta não recebe dados de cartão através desta integração.",
+        "O Luneta utiliza a Apple e o RevenueCat para processar compras na App Store, validar transações, restaurar compras e determinar o acesso às funcionalidades Pro. O RevenueCat trata o histórico de compras e o estado das subscrições, incluindo produtos, identificadores de transação, datas de compra e validade, renovações e problemas de faturação, para o funcionamento da aplicação e análise de subscrições. A Apple trata os dados de pagamento; o Luneta não recebe dados de cartão através desta integração.",
         "A aplicação envia o identificador da conta com sessão iniciada ao RevenueCat para associar compras e direitos de acesso à conta. O RevenueCat também pode utilizar um identificador anónimo antes dessa associação. Estas informações podem ser associadas à sua identidade através da conta Luneta. A integração não envia deliberadamente nomes, e-mails, perfis infantis, notas emocionais ou gravações como atributos de cliente. Este tratamento é separado do Firebase Analytics facultativo e não é utilizado pelo Luneta para rastreio publicitário."
       ],
       [
@@ -103,7 +103,7 @@ export const privacyUpdates = {
       ],
       [
         "Reflexão Guiada em Família",
-        "Utilizar a reflexão é facultativo. Fechar ou dispensar a experiência limpa o resultado temporário; cancelar descarta a geração pendente. Os registos originais permanecem até serem eliminados separadamente. Nas Definições, pode desativar Analytics facultativo, incluindo eventos de utilização e avaliação da reflexão sem conteúdo familiar. A geração local não envia conteúdo da reflexão para um serviço de IA na nuvem; verificações Premium e configurações de disponibilidade são operações de rede separadas."
+        "Utilizar a reflexão é facultativo. Fechar ou dispensar a experiência limpa o resultado temporário; cancelar descarta a geração pendente. Os registos originais permanecem até serem eliminados separadamente. Nas Definições, pode desativar Analytics facultativo, incluindo eventos de utilização e avaliação da reflexão sem conteúdo familiar. A geração local não envia conteúdo da reflexão para um serviço de IA na nuvem; verificações Pro e configurações de disponibilidade são operações de rede separadas."
       ]
     ]
   },
@@ -112,7 +112,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Compras, suscripciones y RevenueCat",
-        "Luneta utiliza Apple y RevenueCat para procesar compras en App Store, validar transacciones, restaurar compras y determinar el acceso a las funciones Premium. RevenueCat trata el historial de compras y el estado de las suscripciones, incluidos productos, identificadores de transacción, fechas de compra y vencimiento, renovaciones y problemas de facturación, para el funcionamiento de la app y el análisis de suscripciones. Apple gestiona los datos de pago; Luneta no recibe datos de tarjetas mediante esta integración.",
+        "Luneta utiliza Apple y RevenueCat para procesar compras en App Store, validar transacciones, restaurar compras y determinar el acceso a las funciones Pro. RevenueCat trata el historial de compras y el estado de las suscripciones, incluidos productos, identificadores de transacción, fechas de compra y vencimiento, renovaciones y problemas de facturación, para el funcionamiento de la app y el análisis de suscripciones. Apple gestiona los datos de pago; Luneta no recibe datos de tarjetas mediante esta integración.",
         "La app envía el identificador de la cuenta con sesión iniciada a RevenueCat para vincular compras y derechos de acceso a esa cuenta. RevenueCat también puede utilizar un identificador anónimo antes de la vinculación. Estos datos pueden vincularse a tu identidad mediante tu cuenta Luneta. La integración no envía deliberadamente nombres, correos, perfiles infantiles, notas emocionales ni grabaciones como atributos de cliente. Este tratamiento es independiente de Firebase Analytics opcional y Luneta no lo utiliza para rastreo publicitario."
       ],
       [
@@ -138,7 +138,7 @@ export const privacyUpdates = {
       ],
       [
         "Reflexión Guiada en Familia",
-        "Usar la reflexión es opcional. Cerrar o descartar la experiencia borra su resultado temporal; cancelar descarta la generación pendiente. Los registros originales permanecen hasta eliminarlos por separado. En Configuración puedes desactivar Analytics opcional, incluidos eventos de uso y valoración de la reflexión sin contenido familiar. La generación local no envía contenido de reflexión a un servicio de IA en la nube; las comprobaciones Premium y la configuración son operaciones de red independientes."
+        "Usar la reflexión es opcional. Cerrar o descartar la experiencia borra su resultado temporal; cancelar descarta la generación pendiente. Los registros originales permanecen hasta eliminarlos por separado. En Configuración puedes desactivar Analytics opcional, incluidos eventos de uso y valoración de la reflexión sin contenido familiar. La generación local no envía contenido de reflexión a un servicio de IA en la nube; las comprobaciones Pro y la configuración son operaciones de red independientes."
       ]
     ]
   },
@@ -147,7 +147,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Achats, abonnements et RevenueCat",
-        "Luneta utilise Apple et RevenueCat pour traiter les achats App Store, valider les transactions, restaurer les achats et déterminer l’accès aux fonctionnalités Premium. RevenueCat traite l’historique des achats et l’état des abonnements, notamment les produits, identifiants de transaction, dates d’achat et d’expiration, renouvellements et problèmes de facturation, pour le fonctionnement de l’app et l’analyse des abonnements. Apple gère les données de paiement ; Luneta ne reçoit pas de données de carte via cette intégration.",
+        "Luneta utilise Apple et RevenueCat pour traiter les achats App Store, valider les transactions, restaurer les achats et déterminer l’accès aux fonctionnalités Pro. RevenueCat traite l’historique des achats et l’état des abonnements, notamment les produits, identifiants de transaction, dates d’achat et d’expiration, renouvellements et problèmes de facturation, pour le fonctionnement de l’app et l’analyse des abonnements. Apple gère les données de paiement ; Luneta ne reçoit pas de données de carte via cette intégration.",
         "L’app transmet l’identifiant du compte connecté à RevenueCat pour y associer les achats et droits d’accès. RevenueCat peut aussi utiliser un identifiant anonyme avant cette association. Ces informations peuvent être reliées à votre identité par votre compte Luneta. L’intégration ne transmet délibérément ni noms, ni e-mails, ni profils enfants, ni notes émotionnelles, ni enregistrements comme attributs client. Ce traitement est distinct de Firebase Analytics facultatif et n’est pas utilisé par Luneta pour le suivi publicitaire."
       ],
       [
@@ -173,7 +173,7 @@ export const privacyUpdates = {
       ],
       [
         "Réflexion guidée en famille",
-        "La réflexion est facultative. Fermer ou ignorer l’expérience efface son résultat temporaire ; annuler écarte la génération en cours. Les bilans d’origine restent jusqu’à leur suppression séparée. Dans Réglages, vous pouvez désactiver Analytics, y compris les événements d’utilisation et d’évaluation sans contenu familial. La génération locale n’envoie aucun contenu de réflexion à un service d’IA dans le cloud ; les vérifications Premium et la configuration sont des opérations réseau distinctes."
+        "La réflexion est facultative. Fermer ou ignorer l’expérience efface son résultat temporaire ; annuler écarte la génération en cours. Les bilans d’origine restent jusqu’à leur suppression séparée. Dans Réglages, vous pouvez désactiver Analytics, y compris les événements d’utilisation et d’évaluation sans contenu familial. La génération locale n’envoie aucun contenu de réflexion à un service d’IA dans le cloud ; les vérifications Pro et la configuration sont des opérations réseau distinctes."
       ]
     ]
   },
@@ -182,7 +182,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Käufe, Abonnements und RevenueCat",
-        "Luneta nutzt Apple und RevenueCat, um App-Store-Käufe zu verarbeiten, Transaktionen zu prüfen, Käufe wiederherzustellen und den Zugang zu Premium-Funktionen zu bestimmen. RevenueCat verarbeitet Kaufhistorie und Abonnementstatus, darunter Produkte, Transaktionskennungen, Kauf- und Ablaufdaten, Verlängerungen und Abrechnungsprobleme, für App-Funktionen und Abonnementanalysen. Apple verarbeitet Zahlungsdaten; Luneta erhält über diese Integration keine Kartendaten.",
+        "Luneta nutzt Apple und RevenueCat, um App-Store-Käufe zu verarbeiten, Transaktionen zu prüfen, Käufe wiederherzustellen und den Zugang zu Pro-Funktionen zu bestimmen. RevenueCat verarbeitet Kaufhistorie und Abonnementstatus, darunter Produkte, Transaktionskennungen, Kauf- und Ablaufdaten, Verlängerungen und Abrechnungsprobleme, für App-Funktionen und Abonnementanalysen. Apple verarbeitet Zahlungsdaten; Luneta erhält über diese Integration keine Kartendaten.",
         "Die App sendet die Kennung des angemeldeten Kontos an RevenueCat, um Käufe und Zugriffsrechte diesem Konto zuzuordnen. Vor der Verknüpfung kann RevenueCat auch eine anonyme Nutzerkennung verwenden. Über Ihr Luneta-Konto können diese Informationen Ihrer Identität zugeordnet werden. Die Integration sendet nicht bewusst Namen, E-Mails, Kinderprofile, emotionale Notizen oder Aufnahmen als Kundenattribute. Diese Verarbeitung ist von optionalem Firebase Analytics getrennt und wird von Luneta nicht für Werbetracking verwendet."
       ],
       [
@@ -208,7 +208,7 @@ export const privacyUpdates = {
       ],
       [
         "Begleitete Familienreflexion",
-        "Die Nutzung ist freiwillig. Schließen oder Verwerfen löscht das vorübergehende Ergebnis; ein Abbruch verwirft die laufende Generierung. Ursprüngliche Check-ins bleiben bis zur gesonderten Löschung erhalten. In Einstellungen können Sie Analytics deaktivieren, einschließlich Nutzungs- und Bewertungsereignissen ohne Familieninhalte. Die lokale Generierung sendet keine Reflexionsinhalte an einen KI-Clouddienst; Premium-Prüfungen und Konfiguration sind getrennte Netzwerkvorgänge."
+        "Die Nutzung ist freiwillig. Schließen oder Verwerfen löscht das vorübergehende Ergebnis; ein Abbruch verwirft die laufende Generierung. Ursprüngliche Check-ins bleiben bis zur gesonderten Löschung erhalten. In Einstellungen können Sie Analytics deaktivieren, einschließlich Nutzungs- und Bewertungsereignissen ohne Familieninhalte. Die lokale Generierung sendet keine Reflexionsinhalte an einen KI-Clouddienst; Pro-Prüfungen und Konfiguration sind getrennte Netzwerkvorgänge."
       ]
     ]
   },
@@ -217,7 +217,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Acquisti, abbonamenti e RevenueCat",
-        "Luneta utilizza Apple e RevenueCat per elaborare acquisti App Store, verificare transazioni, ripristinare acquisti e determinare l’accesso alle funzioni Premium. RevenueCat tratta cronologia degli acquisti e stato degli abbonamenti, inclusi prodotti, identificativi delle transazioni, date di acquisto e scadenza, rinnovi e problemi di fatturazione, per il funzionamento dell’app e l’analisi degli abbonamenti. Apple gestisce i dati di pagamento; Luneta non riceve dati delle carte tramite questa integrazione.",
+        "Luneta utilizza Apple e RevenueCat per elaborare acquisti App Store, verificare transazioni, ripristinare acquisti e determinare l’accesso alle funzioni Pro. RevenueCat tratta cronologia degli acquisti e stato degli abbonamenti, inclusi prodotti, identificativi delle transazioni, date di acquisto e scadenza, rinnovi e problemi di fatturazione, per il funzionamento dell’app e l’analisi degli abbonamenti. Apple gestisce i dati di pagamento; Luneta non riceve dati delle carte tramite questa integrazione.",
         "L’app invia a RevenueCat l’identificativo dell’account connesso per associarvi acquisti e diritti di accesso. RevenueCat può anche utilizzare un identificativo anonimo prima dell’associazione. Queste informazioni possono essere collegate alla tua identità tramite l’account Luneta. L’integrazione non invia deliberatamente nomi, e-mail, profili dei bambini, note emotive o registrazioni come attributi cliente. Questo trattamento è separato da Firebase Analytics facoltativo e Luneta non lo usa per il tracciamento pubblicitario."
       ],
       [
@@ -243,7 +243,7 @@ export const privacyUpdates = {
       ],
       [
         "Riflessione guidata in famiglia",
-        "L’uso della riflessione è facoltativo. Chiudere o scartare l’esperienza cancella il risultato temporaneo; annullare scarta la generazione in corso. I check-in originali restano fino alla loro eliminazione separata. In Impostazioni puoi disattivare Analytics, inclusi eventi di utilizzo e valutazione senza contenuti familiari. La generazione locale non invia contenuti della riflessione a servizi di IA nel cloud; verifiche Premium e configurazione sono operazioni di rete separate."
+        "L’uso della riflessione è facoltativo. Chiudere o scartare l’esperienza cancella il risultato temporaneo; annullare scarta la generazione in corso. I check-in originali restano fino alla loro eliminazione separata. In Impostazioni puoi disattivare Analytics, inclusi eventi di utilizzo e valutazione senza contenuti familiari. La generazione locale non invia contenuti della riflessione a servizi di IA nel cloud; verifiche Pro e configurazione sono operazioni di rete separate."
       ]
     ]
   },
@@ -252,7 +252,7 @@ export const privacyUpdates = {
     "policy": [
       [
         "Compras, suscripciones y RevenueCat",
-        "Luneta utiliza Apple y RevenueCat para procesar compras en App Store, validar transacciones, restaurar compras y determinar el acceso a las funciones Premium. RevenueCat trata el historial de compras y el estado de las suscripciones, incluidos productos, identificadores de transacción, fechas de compra y vencimiento, renovaciones y problemas de facturación, para el funcionamiento de la app y el análisis de suscripciones. Apple gestiona los datos de pago; Luneta no recibe datos de tarjetas mediante esta integración.",
+        "Luneta utiliza Apple y RevenueCat para procesar compras en App Store, validar transacciones, restaurar compras y determinar el acceso a las funciones Pro. RevenueCat trata el historial de compras y el estado de las suscripciones, incluidos productos, identificadores de transacción, fechas de compra y vencimiento, renovaciones y problemas de facturación, para el funcionamiento de la app y el análisis de suscripciones. Apple gestiona los datos de pago; Luneta no recibe datos de tarjetas mediante esta integración.",
         "La app envía el identificador de la cuenta con sesión iniciada a RevenueCat para vincular compras y derechos de acceso a esa cuenta. RevenueCat también puede utilizar un identificador anónimo antes de la vinculación. Estos datos pueden vincularse a tu identidad mediante tu cuenta Luneta. La integración no envía deliberadamente nombres, correos, perfiles infantiles, notas emocionales ni grabaciones como atributos de cliente. Este tratamiento es independiente de Firebase Analytics opcional y Luneta no lo utiliza para rastreo publicitario."
       ],
       [
@@ -278,7 +278,7 @@ export const privacyUpdates = {
       ],
       [
         "Reflexión Guiada en Familia",
-        "Usar la reflexión es opcional. Cerrar o descartar la experiencia borra su resultado temporal; cancelar descarta la generación pendiente. Los registros originales permanecen hasta eliminarlos por separado. En Configuración puedes desactivar Analytics opcional, incluidos eventos de uso y valoración de la reflexión sin contenido familiar. La generación local no envía contenido de reflexión a un servicio de IA en la nube; las comprobaciones Premium y la configuración son operaciones de red independientes."
+        "Usar la reflexión es opcional. Cerrar o descartar la experiencia borra su resultado temporal; cancelar descarta la generación pendiente. Los registros originales permanecen hasta eliminarlos por separado. En Configuración puedes desactivar Analytics opcional, incluidos eventos de uso y valoración de la reflexión sin contenido familiar. La generación local no envía contenido de reflexión a un servicio de IA en la nube; las comprobaciones Pro y la configuración son operaciones de red independientes."
       ]
     ]
   }

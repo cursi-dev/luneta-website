@@ -174,7 +174,7 @@ Não execute deploy do website ou dos Workers auxiliares como parte de validaç�
 
 ## Privacidade, assinaturas e reflexão
 
-O [guia de suporte sobre Premium](docs/premium-support.md) orienta a revisão de dúvidas dos responsáveis, recuperação de compras e disponibilidade por versão.
+O [guia de suporte sobre o Luneta Pro](docs/premium-support.md) orienta a revisão de dúvidas dos responsáveis, recuperação de compras e disponibilidade por versão.
 
 A [Política de Privacidade PT-BR](https://helloluneta.app/pt/privacy) e as [Opções de Privacidade](https://helloluneta.app/pt/privacy-choices) documentam RevenueCat, histórico e estado de compras, vínculo com a conta e processamento local e temporário da Reflexão Guiada em Família. As divulgações estão disponíveis em todos os idiomas e variantes do site.
 
